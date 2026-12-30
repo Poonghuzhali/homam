@@ -160,7 +160,7 @@ class SiteSetting(models.Model):
     )
     kumbha_hero = models.ImageField(upload_to="kumbha/", blank=True, null=True)
     kumbha_types_intro = models.CharField(
-        max_length=300,
+        max_length=500,
         default="Kumbhabhishekam is an important Temple Re-Consecration ritual performed to energise and restore the spiritual power of a temple.",
     )
     prana_title = models.CharField(max_length=160, default="Prana Pradishtai by Shastrigal")

@@ -71,20 +71,20 @@
           <div class="cer-chip">
             <span class="cer-chip__icon" aria-hidden="true">
               {% if 'Birth' in group.title %}
-                {% if forloop.counter == 1 %}{% site_icon "user" %}
-                {% elif forloop.counter == 2 %}{% site_icon "star" %}
-                {% elif forloop.counter == 3 %}{% site_icon "gift" %}
-                {% else %}{% site_icon "vedic" %}{% endif %}
+                {% if forloop.counter == 1 %}{% site_icon "baby" solid=True %}
+                {% elif forloop.counter == 2 %}{% site_icon "sparkle" solid=True %}
+                {% elif forloop.counter == 3 %}{% site_icon "shield" solid=True %}
+                {% else %}{% site_icon "book" solid=True %}{% endif %}
               {% elif 'Marriage' in group.title %}
-                {% if forloop.counter == 1 %}{% site_icon "users" %}
-                {% elif forloop.counter == 2 %}{% site_icon "temple" %}
-                {% elif forloop.counter == 3 %}{% site_icon "prayer" %}
-                {% else %}{% site_icon "gift" %}{% endif %}
+                {% if forloop.counter == 1 %}{% site_icon "users" solid=True %}
+                {% elif forloop.counter == 2 %}{% site_icon "home" solid=True %}
+                {% elif forloop.counter == 3 %}{% site_icon "heart" solid=True %}
+                {% else %}{% site_icon "prayer" solid=True %}{% endif %}
               {% else %}
-                {% if forloop.counter == 1 %}{% site_icon "pin" %}
-                {% elif forloop.counter == 2 %}{% site_icon "temple" %}
-                {% elif forloop.counter == 3 %}{% site_icon "shop" %}
-                {% else %}{% site_icon "star" %}{% endif %}
+                {% if forloop.counter == 1 %}{% site_icon "pin" solid=True %}
+                {% elif forloop.counter == 2 %}{% site_icon "temple" solid=True %}
+                {% elif forloop.counter == 3 %}{% site_icon "hotel" solid=True %}
+                {% else %}{% site_icon "diamond" solid=True %}{% endif %}
               {% endif %}
             </span>
             <div class="cer-chip__text">

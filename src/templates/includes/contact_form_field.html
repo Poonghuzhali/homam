@@ -1,6 +1,6 @@
 {% load cms %}
 <div class="contact-field{% if full %} contact-field--full{% endif %}">
-  <span class="contact-field__icon" aria-hidden="true">{% site_icon icon css_class="contact-field__svg" %}</span>
+  <span class="contact-field__icon" aria-hidden="true">{% site_icon icon css_class="contact-field__svg" solid=True %}</span>
   {{ field }}
   {% if field.errors %}<span class="contact-field__error">{{ field.errors.0 }}</span>{% endif %}
   {% if hint %}<span class="contact-field__hint">{{ hint }}</span>{% endif %}

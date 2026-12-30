@@ -72,7 +72,7 @@
 
     <div class="gal-video-grid">
       {% for video in videos|slice:":2" %}
-      <article class="gal-video-card">
+      <article class="gal-video-card" data-video-url="{{ video.video_url|default:'' }}" data-video-title="{{ video.title }}">
         <span class="gal-video-badge">{{ video.title }}</span>
         <button class="gal-video-play" type="button" aria-label="Play {{ video.title }}">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff"><path d="M8 5.5v13l10.5-6.5z"/></svg>
@@ -104,4 +104,9 @@
     <a class="btn gal-assist__btn" href="{% url 'catalog:services' %}">Explore Our Services <span aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
+
+<div class="site-lightbox" id="site-lightbox" hidden role="dialog" aria-modal="true" aria-label="Media preview">
+  <button class="site-lightbox__close" type="button" data-lightbox-close aria-label="Close preview">&times;</button>
+  <div class="site-lightbox__body" data-lightbox-body></div>
+</div>
 {% endblock %}

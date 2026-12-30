@@ -7,7 +7,7 @@
   <title>{% if page_seo %}{{ page_seo.title }}{% else %}{% block title %}Homam &amp; Pooja Service | Shastrigal{% endblock %}{% endif %}</title>
   {% if page_seo and page_seo.description %}<meta name="description" content="{{ page_seo.description }}">{% endif %}
   <link rel="icon" href="{% if site and site.logo %}{{ site.logo.url }}{% else %}{% static 'images/logo.webp' %}{% endif %}">
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=36">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=37">
   <link rel="stylesheet" href="{% static 'css/animations.css' %}?v=10">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -46,7 +46,7 @@
   {% endif %}
   <main>{% block content %}{% endblock %}</main>
   {% include "includes/footer.html" %}
-  <script src="{% static 'js/main.js' %}?v=15"></script>
+  <script src="{% static 'js/main.js' %}?v=16"></script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

@@ -31,9 +31,9 @@
       <div class="sort">
         Sort By:
         <select name="sort" onchange="this.form.submit()">
-          <option value="default">Default Sorting</option>
-          <option value="price_low">Price: Low to High</option>
-          <option value="price_high">Price: High to Low</option>
+          <option value="default" {% if request.GET.sort == 'default' or not request.GET.sort %}selected{% endif %}>Default Sorting</option>
+          <option value="price_low" {% if request.GET.sort == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+          <option value="price_high" {% if request.GET.sort == 'price_high' %}selected{% endif %}>Price: High to Low</option>
         </select>
       </div>
     </form>
@@ -51,9 +51,9 @@
     {% if page_obj.paginator.num_pages > 1 %}
     <div class="pager">
       {% for n in page_obj.paginator.page_range %}
-        {% if n == page_obj.number %}<span class="is-current">{{ n }}</span>{% else %}<a href="?{{ request.GET.urlencode }}&amp;page={{ n }}">{{ n }}</a>{% endif %}
+        {% if n == page_obj.number %}<span class="is-current">{{ n }}</span>{% else %}<a href="?{% query_replace 'page' n %}">{{ n }}</a>{% endif %}
       {% endfor %}
-      {% if page_obj.has_next %}<a href="?{{ request.GET.urlencode }}&amp;page={{ page_obj.next_page_number }}">Next ›</a>{% endif %}
+      {% if page_obj.has_next %}<a href="?{% query_replace 'page' page_obj.next_page_number %}">Next ›</a>{% endif %}
     </div>
     {% endif %}
   </div>

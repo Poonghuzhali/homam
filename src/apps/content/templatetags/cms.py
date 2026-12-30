@@ -8,6 +8,31 @@ register = template.Library()
 
 
 @register.simple_tag(takes_context=True)
+def query_replace(context, key, value="", toggle=False):
+    """Return encoded GET query string with one key replaced (or toggled off)."""
+    request = context.get("request")
+    params = request.GET.copy() if request else {}
+    if toggle and str(params.get(key, "")) == str(value):
+        params.pop(key, None)
+    elif value in (None, ""):
+        params.pop(key, None)
+    else:
+        params[key] = str(value)
+    if key != "page":
+        params.pop("page", None)
+    return params.urlencode()
+
+
+@register.filter
+def email_break(value):
+    text = (value or "").strip()
+    if "@" in text:
+        local, domain = text.split("@", 1)
+        return mark_safe(f"{conditional_escape(local)}@<wbr>{conditional_escape(domain)}")
+    return conditional_escape(text)
+
+
+@register.simple_tag(takes_context=True)
 def page_section(context, key):
     return context.get("section_states", {}).get(
         key, SimpleNamespace(is_visible=True, order=0)
@@ -45,7 +70,7 @@ _ICON_ALIASES = {
     "lotus": "prayer",
     "heart": "prayer",
     "kalash": "kalash",
-    "book": "kalash",
+    "book": "book",
     "diya": "diya",
     "lamp": "diya",
     "vedic": "vedic",
@@ -70,6 +95,13 @@ _ICON_ALIASES = {
     "star": "star",
     "calendar": "calendar",
     "message": "message",
+    "heart": "heart",
+    "home": "home",
+    "hotel": "hotel",
+    "diamond": "diamond",
+    "baby": "baby",
+    "scroll": "scroll",
+    "sparkle": "sparkle",
     "🔥": "flame",
     "🙏": "bell",
     "🛕": "temple",

@@ -188,6 +188,74 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Live formatted price range slider on /services/
+  const priceRange = document.querySelector("[data-price-range]");
+  const priceLabel = document.querySelector("[data-price-label]");
+  if (priceRange && priceLabel) {
+    const syncPrice = () => {
+      const v = Number(priceRange.value || 0);
+      priceLabel.textContent = "₹" + v.toLocaleString("en-IN");
+    };
+    syncPrice();
+    priceRange.addEventListener("input", syncPrice);
+  }
+
+  // Gallery photo lightbox & video preview modal
+  const lightbox = document.getElementById("site-lightbox");
+  if (lightbox) {
+    const body = lightbox.querySelector("[data-lightbox-body]");
+    const closeBtn = lightbox.querySelector("[data-lightbox-close]");
+    const closeBox = () => {
+      lightbox.hidden = true;
+      if (body) body.innerHTML = "";
+    };
+    const openBox = (node) => {
+      if (!body) return;
+      body.innerHTML = "";
+      body.appendChild(node);
+      lightbox.hidden = false;
+    };
+    if (closeBtn) closeBtn.addEventListener("click", closeBox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeBox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !lightbox.hidden) closeBox();
+    });
+    document.querySelectorAll(".gal-photo-frame img").forEach((img) => {
+      img.style.cursor = "zoom-in";
+      img.addEventListener("click", () => {
+        const clone = document.createElement("img");
+        clone.src = img.currentSrc || img.src;
+        clone.alt = img.alt || "Gallery photo";
+        openBox(clone);
+      });
+    });
+    document.querySelectorAll(".gal-video-card .gal-video-play").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".gal-video-card");
+        const url = (card && card.dataset.videoUrl || "").trim();
+        const title = (card && card.dataset.videoTitle || "Video").trim();
+        if (url) {
+          const iframe = document.createElement("iframe");
+          let embed = url;
+          const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+          if (m) embed = `https://www.youtube.com/embed/${m[1]}?autoplay=1`;
+          iframe.src = embed;
+          iframe.title = title;
+          iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+          iframe.allowFullscreen = true;
+          openBox(iframe);
+        } else {
+          const msg = document.createElement("div");
+          msg.className = "site-lightbox__msg";
+          msg.innerHTML = `<h3>${title}</h3><p>Video link has not been added in Admin yet. Visit our gallery or contact us for ceremony recordings.</p>`;
+          openBox(msg);
+        }
+      });
+    });
+  }
+
   // ---- Site-wide animations & micro-interactions ----
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reducedMotion) {

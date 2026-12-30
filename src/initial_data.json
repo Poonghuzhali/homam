@@ -1047,7 +1047,7 @@
     "worldwide_text": "Connect with our Vedic services from anywhere in the world and experience the divine blessings.",
     "worldwide_image": "home/worldwide_image_FCnWtB0.png",
     "journey_title": "Begin Your Homam Journey",
-    "journey_text": "Choose from our traditional Homam services",
+    "journey_text": "Choose from our traditional Homam services and experience authentic Vedic rituals performed with devotion.",
     "journey_price_label": "Starting from",
     "journey_price": "₹11,000",
     "journey_button": "Explore Homam Pricing",
@@ -1114,7 +1114,7 @@
     "kumbha_title": "Kumbhabhishekam Services by Shastrigal",
     "kumbha_intro": "Kumbhabhishekam is one of the most sacred temple rituals performed to energize and consecrate a temple. This Temple Consecration Ceremony is conducted through powerful Vedic chants, homams, and sacred rituals that renew the spiritual energy of the deity. At Shastrigal, experienced priests perform traditional Temple Kumbhabhishekam ceremonies according to authentic Agama and Vedic procedures.\n\nKumbhabhishekam is usually conducted during temple renovations, new temple construction, or when the spiritual energy of the temple needs to be revitalized. During the Kumbhabhishekam Ceremony, sacred water stored in consecrated pots (Kumbams) is energized with powerful mantras and poured over the temple tower (Gopuram) and deity.\n\nIn many temples, this ritual is also referred to as Maha Kumbhabhishekam or Maha Samprokshanam, which signifies a grand and powerful consecration ceremony that restores the divine presence in the temple.",
     "kumbha_hero": "kumbha/kumbha_hero_exact.png",
-    "kumbha_types_intro": "Kumbhabhishekam is an important Temple Re-Consecration ritual performed to energize and restore the spiritual power of a temple. According to temple traditions and Agama scriptures, there are different types of Kumbhabhishekam ceremonies depending on the temple’s condition and purpose.",
+    "kumbha_types_intro": "Kumbhabhishekam is an important Temple Re-Consecration ritual performed to energize and restore the spiritual power of a temple. According to temple traditions and Agama scriptures, there are different types of Hindu Temple Kumbhabhishekam ceremonies depending on the temple’s condition and the purpose of the ritual.",
     "prana_title": "Prana Pradishtai by Shastrigal",
     "prana_text": "Prana Pradishtai is one of the most sacred rituals performed during the installation of a deity in a temple or home shrine. This ritual is an important part of the Temple Consecration Ceremony, where divine life energy is invoked into the idol so that it becomes spiritually energized and ready for worship.\n\nThrough powerful Vedic mantras, homams, and traditional Agama procedures, the life force (Prana) of the deity is ceremonially established in the idol. At Shastrigal, experienced Vedic priests perform Prana Pradishtai with devotion and strict adherence to traditional temple rituals.",
     "prana_image": "kumbha/prana_exact.png",
@@ -1209,9 +1209,9 @@
   "model": "content.trustpoint",
   "pk": 1,
   "fields": {
-    "icon": "priests",
-    "title": "Experienced Vedic Priests",
-    "description": "Shastrigals trained in traditional Pathashalas perform every ritual.",
+    "icon": "temple",
+    "title": "Authentic Vedic Traditions",
+    "description": "Every ritual is performed following traditional Vedic scriptures.",
     "order": 1
   }
 },
@@ -1219,9 +1219,9 @@
   "model": "content.trustpoint",
   "pk": 2,
   "fields": {
-    "icon": "globe",
-    "title": "Live Video Sankalpam",
-    "description": "Join from anywhere with instant confirmation and live participation.",
+    "icon": "priests",
+    "title": "Experienced Priests",
+    "description": "Guided by knowledgeable priests dedicated to authentic rituals.",
     "order": 2
   }
 },
@@ -1229,9 +1229,9 @@
   "model": "content.trustpoint",
   "pk": 3,
   "fields": {
-    "icon": "coins",
-    "title": "Transparent Pricing",
-    "description": "Clear packages starting from ₹11,000 with no hidden charges.",
+    "icon": "globe",
+    "title": "Worldwide Online Access",
+    "description": "Participate in sacred rituals from anywhere in the world.",
     "order": 3
   }
 },
@@ -1239,9 +1239,9 @@
   "model": "content.trustpoint",
   "pk": 4,
   "fields": {
-    "icon": "shield",
-    "title": "Prasadam Tracking",
-    "description": "Blessed offerings packed and delivered to your home.",
+    "icon": "prayer",
+    "title": "Dedicated Service",
+    "description": "Focused on devotion, sincerity and spiritual well-being.",
     "order": 4
   }
 },
@@ -1659,8 +1659,8 @@
   "pk": 1,
   "fields": {
     "group": 1,
-    "title": "Garbha Samrakshana Homam",
-    "subtitle": "During pregnancy & Safe childbirth",
+    "title": "Quick pregnancy & Safe childbirth",
+    "subtitle": "Santana Gopala Homam",
     "icon": "lotus",
     "order": 1
   }
@@ -1670,8 +1670,8 @@
   "pk": 2,
   "fields": {
     "group": 1,
-    "title": "Namakarana",
-    "subtitle": "Naming ceremony",
+    "title": "Naming ceremony",
+    "subtitle": "Namakaranam pooja",
     "icon": "lotus",
     "order": 2
   }
@@ -1681,8 +1681,8 @@
   "pk": 3,
   "fields": {
     "group": 1,
-    "title": "Annaprasana",
-    "subtitle": "First feeding",
+    "title": "Long Life Blessing",
+    "subtitle": "Ayush Homam",
     "icon": "lotus",
     "order": 3
   }
@@ -1714,7 +1714,7 @@
   "pk": 6,
   "fields": {
     "group": 2,
-    "title": "Grihapravesam for newly married couples",
+    "title": "Gruhapravesam for newly married couples",
     "subtitle": "",
     "icon": "lotus",
     "order": 2
@@ -1747,7 +1747,7 @@
   "pk": 9,
   "fields": {
     "group": 3,
-    "title": "Bhoomi Pooja (Land worship, Vastu Shanti, Japam)",
+    "title": "Bhoomi Pooja (Land Worship, Bhoodevi Japam)",
     "subtitle": "",
     "icon": "lotus",
     "order": 1
@@ -1802,7 +1802,7 @@
   "pk": 14,
   "fields": {
     "group": 4,
-    "title": "Amavasya & Pournami Poojas (Ayyappan Deiv Homam)",
+    "title": "Amavasya & Pournami Poojas (Pratyangira Devi Homam)",
     "subtitle": "",
     "icon": "lotus",
     "order": 2
@@ -1813,7 +1813,7 @@
   "pk": 15,
   "fields": {
     "group": 4,
-    "title": "Navagraha Shanti Homam (Navagraha Homam)",
+    "title": "Navagraha Shanti Rituals (Navagraha Homam)",
     "subtitle": "",
     "icon": "lotus",
     "order": 3
@@ -1824,7 +1824,7 @@
   "pk": 16,
   "fields": {
     "group": 4,
-    "title": "Rahu-Ketu / Kalasarpa Shanti",
+    "title": "Dosha Nivaran Poojas (Ashlesha Bali Mantra Japam)",
     "subtitle": "",
     "icon": "lotus",
     "order": 4

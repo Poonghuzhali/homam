@@ -25,8 +25,8 @@
         </div>
         <div class="filter-label">Service Mode</div>
         <div class="mode-toggle">
-          <a class="{% if request.GET.mode == 'online' %}is-on{% endif %}" href="?mode=online">🖥 Online</a>
-          <a class="{% if request.GET.mode == 'offline' %}is-on{% endif %}" href="?mode=offline">🕉 Offline</a>
+          <a class="{% if request.GET.mode == 'online' %}is-on{% endif %}" href="?{% query_replace 'mode' 'online' toggle=True %}">🖥 Online</a>
+          <a class="{% if request.GET.mode == 'offline' %}is-on{% endif %}" href="?{% query_replace 'mode' 'offline' toggle=True %}">🕉 Offline</a>
         </div>
         <div class="filter-label">Service Categories</div>
         {% for cat in categories %}
@@ -36,8 +36,8 @@
         </label>
         {% endfor %}
         <div class="filter-label">Price Range</div>
-        <input class="range" type="range" min="0" max="30000" step="500" name="max" value="{{ request.GET.max|default:30000 }}">
-        <div class="range-vals"><span>₹0</span><span>₹{{ request.GET.max|default:"30,000" }}</span></div>
+        <input class="range" type="range" min="0" max="30000" step="500" name="max" value="{{ request.GET.max|default:30000 }}" data-price-range onchange="this.form.submit()">
+        <div class="range-vals"><span>₹0</span><span data-price-label>₹{{ request.GET.max|default:"30,000" }}</span></div>
         <a class="btn btn-maroon clear-btn" href="{% url 'catalog:services' %}">↻ Clear All Filters</a>
       </form>
     </aside>
@@ -76,10 +76,10 @@
           {% if n == page_obj.number %}
           <span class="is-current">{{ n }}</span>
           {% else %}
-          <a href="?{{ request.GET.urlencode }}&amp;page={{ n }}">{{ n }}</a>
+          <a href="?{% query_replace 'page' n %}">{{ n }}</a>
           {% endif %}
         {% endfor %}
-        {% if page_obj.has_next %}<a href="?{{ request.GET.urlencode }}&amp;page={{ page_obj.next_page_number }}">→</a>{% endif %}
+        {% if page_obj.has_next %}<a href="?{% query_replace 'page' page_obj.next_page_number %}">→</a>{% endif %}
       </div>
       {% endif %}
     </div>
