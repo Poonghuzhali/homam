@@ -19,6 +19,8 @@
     <aside class="filter-card">
       <div class="filter-head">▾ Filter Services</div>
       <form class="filter-body" method="get">
+        {% if request.GET.mode %}<input type="hidden" name="mode" value="{{ request.GET.mode }}">{% endif %}
+        {% if request.GET.sort %}<input type="hidden" name="sort" value="{{ request.GET.sort }}">{% endif %}
         <div class="search-box">
           <input type="search" name="q" value="{{ request.GET.q }}" placeholder="Search Services...">
           <button type="submit">🔍</button>
