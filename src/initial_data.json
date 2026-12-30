@@ -1,0 +1,2792 @@
+[
+{
+  "model": "catalog.category",
+  "pk": 1,
+  "fields": {
+    "name": "Homam",
+    "slug": "homam",
+    "description": "Perform sacred fire rituals to seek divine blessings, peace, prosperity and well-being.",
+    "image": "categories/homam_hEZv0u3.jpg",
+    "tile_title": "Homam",
+    "tile_button": "",
+    "tile_link": "/services/?category=homam",
+    "icon": "flame",
+    "order": 1,
+    "is_featured": true
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 2,
+  "fields": {
+    "name": "Special Homam",
+    "slug": "special-homam",
+    "description": "",
+    "image": "",
+    "tile_title": "",
+    "tile_button": "",
+    "tile_link": "",
+    "icon": "🔥",
+    "order": 2,
+    "is_featured": false
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 3,
+  "fields": {
+    "name": "Monthly Homam",
+    "slug": "monthly-homam",
+    "description": "",
+    "image": "",
+    "tile_title": "",
+    "tile_button": "",
+    "tile_link": "",
+    "icon": "🔥",
+    "order": 3,
+    "is_featured": false
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 4,
+  "fields": {
+    "name": "Ceremonies",
+    "slug": "ceremonies",
+    "description": "Traditional ceremonies, Kumbhabhishekam and other sacred religious services.",
+    "image": "categories/ceremonies_AwGIsAi.jpg",
+    "tile_title": "Other Services",
+    "tile_button": "",
+    "tile_link": "/services/",
+    "icon": "temple",
+    "order": 4,
+    "is_featured": true
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 5,
+  "fields": {
+    "name": "Pariharam",
+    "slug": "pariharam",
+    "description": "Vedic remedy poojas performed based on astrologers guidance to seek divine blessings.",
+    "image": "categories/pariharam_cBojSjq.jpg",
+    "tile_title": "Parihara Poojas",
+    "tile_button": "",
+    "tile_link": "/services/?category=pariharam",
+    "icon": "parihara",
+    "order": 5,
+    "is_featured": true
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 6,
+  "fields": {
+    "name": "Poojas",
+    "slug": "poojas",
+    "description": "Participate in traditional Vedic poojas performed with devotion for your spiritual needs.",
+    "image": "categories/poojas_oIWLUge.jpg",
+    "tile_title": "Poojas",
+    "tile_button": "",
+    "tile_link": "/online-pooja/",
+    "icon": "bell",
+    "order": 6,
+    "is_featured": true
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 7,
+  "fields": {
+    "name": "Japam",
+    "slug": "japam",
+    "description": "",
+    "image": "",
+    "tile_title": "",
+    "tile_button": "",
+    "tile_link": "",
+    "icon": "🔥",
+    "order": 7,
+    "is_featured": false
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 8,
+  "fields": {
+    "name": "Astrology Solutions",
+    "slug": "astrology-solutions",
+    "description": "",
+    "image": "",
+    "tile_title": "",
+    "tile_button": "",
+    "tile_link": "",
+    "icon": "🔥",
+    "order": 8,
+    "is_featured": false
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 9,
+  "fields": {
+    "name": "Kumbhabhishekam",
+    "slug": "kumbhabhishekam",
+    "description": "Temple consecration ceremonies performed as per Agama shastra.",
+    "image": "categories/kumbhabhishekam_yIeJIdM.png",
+    "tile_title": "Kumbhabhishekam",
+    "tile_button": "",
+    "tile_link": "/kumbhabhishekam/",
+    "icon": "🛕",
+    "order": 9,
+    "is_featured": false
+  }
+},
+{
+  "model": "catalog.service",
+  "pk": 1,
+  "fields": {
+    "name": "Tripura Sundari Homam",
+    "slug": "tripura-sundari-homam",
+    "sku": "Homam-27-1",
+    "short_description": "Sacred Vedic fire ritual dedicated to Goddess Tripura Sundari.",
+    "description": "Tripura Sundari Homam is a sacred Vedic fire ritual dedicated to Goddess Tripura Sundari, the divine embodiment of beauty, power, wisdom, and prosperity.\n\nPerformed with sacred mantras, ghee offerings, and Agni rituals, this homam helps remove obstacles, attract abundance, enhance personal strength, and bring harmony to all aspects of life.\n\nIt is especially recommended for individuals seeking spiritual growth, prosperity, success in personal and professional life, and overall well-being.\n\nBy invoking the divine grace of Tripura Sundari, this homam aligns one's energy with positivity, confidence, and divine protection, creating a balanced and prosperous life path.",
+    "image": "services/1_H3PISCT.png",
+    "price_min": "11500.00",
+    "price_max": "15500.00",
+    "mode": "both",
+    "location_label": "Chennai, Tamil Nadu",
+    "is_featured": true,
+    "is_active": true,
+    "is_online_pooja": true,
+    "order": 1,
+    "created_at": "2026-12-24T09:27:41.739Z",
+    "categories": [
+      1,
+      3
+    ]
+  }
+},
+{
+  "model": "catalog.service",
+  "pk": 2,
+  "fields": {
+    "name": "Navagraha Homam",
+    "slug": "navagraha-homam",
+    "sku": "Homam-09-1",
+    "short_description": "Balance planetary influences through this sacred fire ritual.",
+    "description": "Navagraha Homam is performed to pacify the nine planetary deities and reduce the impact of unfavourable graha doshas. It brings harmony, career growth and mental peace.",
+    "image": "services/2_1G1DOfF.png",
+    "price_min": "11000.00",
+    "price_max": "11000.00",
+    "mode": "both",
+    "location_label": "Coimbatore, Tamil Nadu",
+    "is_featured": true,
+    "is_active": true,
+    "is_online_pooja": true,
+    "order": 2,
+    "created_at": "2026-12-24T09:27:41.792Z",
+    "categories": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.service",
+  "pk": 3,
+  "fields": {
+    "name": "Durga Homam",
+    "slug": "durga-homam",
+    "sku": "Homam-03-1",
+    "short_description": "Invoke Goddess Durga for protection and courage.",
+    "description": "Durga Homam invokes the fierce grace of the Goddess to destroy negativity, fear and obstacles while granting courage and victory.",
+    "image": "services/3_mqjbmrc.png",
+    "price_min": "11000.00",
+    "price_max": "11000.00",
+    "mode": "both",
+    "location_label": "Chennai, Tamil Nadu",
+    "is_featured": true,
+    "is_active": true,
+    "is_online_pooja": true,
+    "order": 3,
+    "created_at": "2026-12-24T09:27:41.836Z",
+    "categories": [
+      1,
+      2
+    ]
+  }
+},
+{
+  "model": "catalog.service",
+  "pk": 4,
+  "fields": {
+    "name": "Swarna Akarshana Bhairava Homam",
+    "slug": "swarna-akarshana-bhairava-homam",
+    "sku": "Homam-18-1",
+    "short_description": "Attract abundance and remove financial obstacles.",
+    "description": "This homam is dedicated to Swarna Akarshana Bhairava, worshipped for attracting wealth, opportunities and protection from losses.",
+    "image": "services/4_OThz83Z.png",
+    "price_min": "11000.00",
+    "price_max": "15500.00",
+    "mode": "both",
+    "location_label": "Coimbatore, Tamil Nadu",
+    "is_featured": true,
+    "is_active": true,
+    "is_online_pooja": true,
+    "order": 4,
+    "created_at": "2026-12-24T09:27:41.864Z",
+    "categories": [
+      1,
+      2
+    ]
+  }
+},
+{
+  "model": "catalog.service",
+  "pk": 5,
+  "fields": {
+    "name": "Shatru Samhara Homam",
+    "slug": "shatru-samhara-homam",
+    "sku": "Homam-21-1",
+    "short_description": "Powerful ritual for protection from enemies and negative forces.",
+    "description": "Shatru Samhara Homam is performed to overcome enmity, legal troubles, unseen obstacles and negative energies.",
+    "image": "services/shatru-reference.png",
+    "price_min": "11000.00",
+    "price_max": "27000.00",
+    "mode": "both",
+    "location_label": "Chennai, Tamil Nadu",
+    "is_featured": false,
+    "is_active": true,
+    "is_online_pooja": true,
+    "order": 5,
+    "created_at": "2026-12-24T09:27:41.911Z",
+    "categories": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.service",
+  "pk": 6,
+  "fields": {
+    "name": "Agora Veerabhadra Homam",
+    "slug": "agora-veerabhadra-homam",
+    "sku": "Homam-02-1",
+    "short_description": "Fierce homam for strength, protection and removal of evil influences.",
+    "description": "Agora Veerabhadra Homam invokes the guardian energy of Lord Veerabhadra to destroy harmful forces and restore dharmic strength.",
+    "image": "services/6_cEind83.png",
+    "price_min": "11000.00",
+    "price_max": "15500.00",
+    "mode": "both",
+    "location_label": "Coimbatore, Tamil Nadu",
+    "is_featured": false,
+    "is_active": true,
+    "is_online_pooja": true,
+    "order": 6,
+    "created_at": "2026-12-24T09:27:41.952Z",
+    "categories": [
+      1,
+      2
+    ]
+  }
+},
+{
+  "model": "catalog.service",
+  "pk": 7,
+  "fields": {
+    "name": "Ganapathi Homam",
+    "slug": "ganapathi-homam",
+    "sku": "Homam-01-1",
+    "short_description": "Remove obstacles and begin every venture with Lord Ganesha's blessings.",
+    "description": "Ganapathi Homam is the foremost Vedic fire ritual performed before any auspicious beginning. It removes obstacles and invites prosperity.",
+    "image": "services/7_NDwNsJa.png",
+    "price_min": "11000.00",
+    "price_max": "11000.00",
+    "mode": "both",
+    "location_label": "Chennai, Tamil Nadu",
+    "is_featured": false,
+    "is_active": true,
+    "is_online_pooja": true,
+    "order": 7,
+    "created_at": "2026-12-24T09:27:41.980Z",
+    "categories": [
+      1,
+      6
+    ]
+  }
+},
+{
+  "model": "catalog.service",
+  "pk": 8,
+  "fields": {
+    "name": "Maha Mrityunjaya Homam",
+    "slug": "maha-mrityunjaya-homam",
+    "sku": "Homam-12-1",
+    "short_description": "For good health, longevity and protection from negative energies.",
+    "description": "Maha Mrityunjaya Homam is dedicated to Lord Shiva for healing, longevity and protection from untimely difficulties.",
+    "image": "services/8_d1IXQPM.png",
+    "price_min": "11000.00",
+    "price_max": "11000.00",
+    "mode": "offline",
+    "location_label": "Coimbatore, Tamil Nadu",
+    "is_featured": false,
+    "is_active": true,
+    "is_online_pooja": false,
+    "order": 8,
+    "created_at": "2026-12-24T09:27:42.006Z",
+    "categories": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.service",
+  "pk": 9,
+  "fields": {
+    "name": "Shatru Samhara Homam – Soora Samharam 2026 Sankalpam",
+    "slug": "shatru-samhara-homam-soora-samharam-2026-sankalpam",
+    "sku": "OP-2026-01",
+    "short_description": "Special Sankalpam for Soora Samharam 2026.",
+    "description": "Participate in the powerful Soora Samharam 2026 Sankalpam with live video and prasadam.",
+    "image": "services/9_XnmNsPM.webp",
+    "price_min": "996.00",
+    "price_max": "996.00",
+    "mode": "both",
+    "location_label": "Chennai, Tamil Nadu",
+    "is_featured": false,
+    "is_active": true,
+    "is_online_pooja": true,
+    "order": 9,
+    "created_at": "2026-12-24T09:27:42.039Z",
+    "categories": [
+      1,
+      6
+    ]
+  }
+},
+{
+  "model": "catalog.service",
+  "pk": 10,
+  "fields": {
+    "name": "Lalitha Sahasranama Parayanam – Navaratri 2026",
+    "slug": "lalitha-sahasranama-parayanam-navaratri-2026",
+    "sku": "OP-2026-02",
+    "short_description": "Sacred recitation of Lalitha Sahasranamam during Navaratri.",
+    "description": "Join the Navaratri 2026 Lalitha Sahasranama Parayanam performed by our Shastrigals.",
+    "image": "services/10_O0pxKzN.png",
+    "price_min": "199.00",
+    "price_max": "199.00",
+    "mode": "both",
+    "location_label": "Coimbatore, Tamil Nadu",
+    "is_featured": false,
+    "is_active": true,
+    "is_online_pooja": true,
+    "order": 10,
+    "created_at": "2026-12-24T09:27:42.067Z",
+    "categories": [
+      6,
+      7
+    ]
+  }
+},
+{
+  "model": "catalog.service",
+  "pk": 11,
+  "fields": {
+    "name": "Sani Peyarchi Homam",
+    "slug": "sani-peyarchi-homam",
+    "sku": "Homam-19-1",
+    "short_description": "Special homam during Saturn transit for relief and stability.",
+    "description": "Performed to mitigate the challenging effects of Sani Peyarchi and to invite patience, discipline and gradual success.",
+    "image": "services/11_KgMOHOx.png",
+    "price_min": "1116.00",
+    "price_max": "1116.00",
+    "mode": "both",
+    "location_label": "Chennai, Tamil Nadu",
+    "is_featured": false,
+    "is_active": true,
+    "is_online_pooja": true,
+    "order": 11,
+    "created_at": "2026-12-24T09:27:42.086Z",
+    "categories": [
+      1,
+      8
+    ]
+  }
+},
+{
+  "model": "catalog.service",
+  "pk": 12,
+  "fields": {
+    "name": "Chandi Homam",
+    "slug": "chandi-homam",
+    "sku": "Homam-04-1",
+    "short_description": "A powerful Vedic fire ritual dedicated to Goddess Durga.",
+    "description": "Chandi Homam invokes Durga for protection, removal of obstacles, negative energies and evil influences.",
+    "image": "services/12_lodnRS6.png",
+    "price_min": "15500.00",
+    "price_max": "21000.00",
+    "mode": "both",
+    "location_label": "Coimbatore, Tamil Nadu",
+    "is_featured": false,
+    "is_active": true,
+    "is_online_pooja": true,
+    "order": 12,
+    "created_at": "2026-12-24T09:27:42.125Z",
+    "categories": [
+      1,
+      2
+    ]
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 1,
+  "fields": {
+    "service": 1,
+    "title": "Remove Obstacles",
+    "icon": "lotus",
+    "order": 1
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 2,
+  "fields": {
+    "service": 1,
+    "title": "Bring Harmony",
+    "icon": "lotus",
+    "order": 2
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 3,
+  "fields": {
+    "service": 1,
+    "title": "Attract Prosperity",
+    "icon": "lotus",
+    "order": 3
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 4,
+  "fields": {
+    "service": 1,
+    "title": "Divine Protection",
+    "icon": "lotus",
+    "order": 4
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 5,
+  "fields": {
+    "service": 1,
+    "title": "Enhance Well-being",
+    "icon": "lotus",
+    "order": 5
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 6,
+  "fields": {
+    "service": 2,
+    "title": "Planetary Peace",
+    "icon": "lotus",
+    "order": 1
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 7,
+  "fields": {
+    "service": 2,
+    "title": "Remove Doshas",
+    "icon": "lotus",
+    "order": 2
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 8,
+  "fields": {
+    "service": 2,
+    "title": "Career Growth",
+    "icon": "lotus",
+    "order": 3
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 9,
+  "fields": {
+    "service": 2,
+    "title": "Health & Harmony",
+    "icon": "lotus",
+    "order": 4
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 10,
+  "fields": {
+    "service": 3,
+    "title": "Divine Protection",
+    "icon": "lotus",
+    "order": 1
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 11,
+  "fields": {
+    "service": 3,
+    "title": "Courage",
+    "icon": "lotus",
+    "order": 2
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 12,
+  "fields": {
+    "service": 3,
+    "title": "Remove Negativity",
+    "icon": "lotus",
+    "order": 3
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 13,
+  "fields": {
+    "service": 4,
+    "title": "Attract Wealth",
+    "icon": "lotus",
+    "order": 1
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 14,
+  "fields": {
+    "service": 4,
+    "title": "Remove Blocks",
+    "icon": "lotus",
+    "order": 2
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 15,
+  "fields": {
+    "service": 4,
+    "title": "Stability",
+    "icon": "lotus",
+    "order": 3
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 16,
+  "fields": {
+    "service": 5,
+    "title": "Protection",
+    "icon": "lotus",
+    "order": 1
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 17,
+  "fields": {
+    "service": 5,
+    "title": "Victory",
+    "icon": "lotus",
+    "order": 2
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 18,
+  "fields": {
+    "service": 5,
+    "title": "Peace of Mind",
+    "icon": "lotus",
+    "order": 3
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 19,
+  "fields": {
+    "service": 6,
+    "title": "Strength",
+    "icon": "lotus",
+    "order": 1
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 20,
+  "fields": {
+    "service": 6,
+    "title": "Protection",
+    "icon": "lotus",
+    "order": 2
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 21,
+  "fields": {
+    "service": 6,
+    "title": "Remove Fear",
+    "icon": "lotus",
+    "order": 3
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 22,
+  "fields": {
+    "service": 7,
+    "title": "Remove Obstacles",
+    "icon": "lotus",
+    "order": 1
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 23,
+  "fields": {
+    "service": 7,
+    "title": "Success",
+    "icon": "lotus",
+    "order": 2
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 24,
+  "fields": {
+    "service": 7,
+    "title": "New Beginnings",
+    "icon": "lotus",
+    "order": 3
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 25,
+  "fields": {
+    "service": 8,
+    "title": "Health",
+    "icon": "lotus",
+    "order": 1
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 26,
+  "fields": {
+    "service": 8,
+    "title": "Longevity",
+    "icon": "lotus",
+    "order": 2
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 27,
+  "fields": {
+    "service": 8,
+    "title": "Protection",
+    "icon": "lotus",
+    "order": 3
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 28,
+  "fields": {
+    "service": 9,
+    "title": "Protection",
+    "icon": "lotus",
+    "order": 1
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 29,
+  "fields": {
+    "service": 9,
+    "title": "Festival Blessings",
+    "icon": "lotus",
+    "order": 2
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 30,
+  "fields": {
+    "service": 10,
+    "title": "Devi Blessings",
+    "icon": "lotus",
+    "order": 1
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 31,
+  "fields": {
+    "service": 10,
+    "title": "Peace",
+    "icon": "lotus",
+    "order": 2
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 32,
+  "fields": {
+    "service": 10,
+    "title": "Prosperity",
+    "icon": "lotus",
+    "order": 3
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 33,
+  "fields": {
+    "service": 11,
+    "title": "Saturn Relief",
+    "icon": "lotus",
+    "order": 1
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 34,
+  "fields": {
+    "service": 11,
+    "title": "Stability",
+    "icon": "lotus",
+    "order": 2
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 35,
+  "fields": {
+    "service": 11,
+    "title": "Patience",
+    "icon": "lotus",
+    "order": 3
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 36,
+  "fields": {
+    "service": 12,
+    "title": "Protection",
+    "icon": "lotus",
+    "order": 1
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 37,
+  "fields": {
+    "service": 12,
+    "title": "Victory",
+    "icon": "lotus",
+    "order": 2
+  }
+},
+{
+  "model": "catalog.servicebenefit",
+  "pk": 38,
+  "fields": {
+    "service": 12,
+    "title": "Remove Evil",
+    "icon": "lotus",
+    "order": 3
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 1,
+  "fields": {
+    "service": 1,
+    "label": "1 Main Pandit",
+    "pandit_count": 1,
+    "price": "11500.00"
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 2,
+  "fields": {
+    "service": 1,
+    "label": "2 Pandits",
+    "pandit_count": 2,
+    "price": "15500.00"
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 3,
+  "fields": {
+    "service": 2,
+    "label": "1 Main Pandit",
+    "pandit_count": 1,
+    "price": "11000.00"
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 4,
+  "fields": {
+    "service": 3,
+    "label": "1 Main Pandit",
+    "pandit_count": 1,
+    "price": "11000.00"
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 5,
+  "fields": {
+    "service": 4,
+    "label": "1 Main Pandit",
+    "pandit_count": 1,
+    "price": "11000.00"
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 6,
+  "fields": {
+    "service": 4,
+    "label": "2 Pandits",
+    "pandit_count": 2,
+    "price": "15500.00"
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 7,
+  "fields": {
+    "service": 5,
+    "label": "1 Main Pandit",
+    "pandit_count": 1,
+    "price": "11000.00"
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 8,
+  "fields": {
+    "service": 5,
+    "label": "2 Pandits",
+    "pandit_count": 2,
+    "price": "27000.00"
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 9,
+  "fields": {
+    "service": 6,
+    "label": "1 Main Pandit",
+    "pandit_count": 1,
+    "price": "11000.00"
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 10,
+  "fields": {
+    "service": 6,
+    "label": "2 Pandits",
+    "pandit_count": 2,
+    "price": "15500.00"
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 11,
+  "fields": {
+    "service": 7,
+    "label": "1 Main Pandit",
+    "pandit_count": 1,
+    "price": "11000.00"
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 12,
+  "fields": {
+    "service": 8,
+    "label": "1 Main Pandit",
+    "pandit_count": 1,
+    "price": "11000.00"
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 13,
+  "fields": {
+    "service": 9,
+    "label": "1 Main Pandit",
+    "pandit_count": 1,
+    "price": "996.00"
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 14,
+  "fields": {
+    "service": 10,
+    "label": "1 Main Pandit",
+    "pandit_count": 1,
+    "price": "199.00"
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 15,
+  "fields": {
+    "service": 11,
+    "label": "1 Main Pandit",
+    "pandit_count": 1,
+    "price": "1116.00"
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 16,
+  "fields": {
+    "service": 12,
+    "label": "1 Main Pandit",
+    "pandit_count": 1,
+    "price": "15500.00"
+  }
+},
+{
+  "model": "catalog.panditoption",
+  "pk": 17,
+  "fields": {
+    "service": 12,
+    "label": "2 Pandits",
+    "pandit_count": 2,
+    "price": "21000.00"
+  }
+},
+{
+  "model": "content.sitesetting",
+  "pk": 1,
+  "fields": {
+    "site_name": "Homam & Pooja Service",
+    "brand_name": "SHASTRIGAL",
+    "tagline": "Vedic Wisdom... Divine Blessings...",
+    "footer_quick_title": "Quick Links",
+    "footer_more_title": "More Links",
+    "footer_contact_title": "Contact Us",
+    "footer_copyright": "© 2024 Shastrigal. All Rights Reserved. | Powered by Devotion & Tradition",
+    "phone_primary": "+91 8825758721",
+    "phone_secondary": "+91 98415 58766",
+    "email": "sesha.sathya@gmail.com",
+    "address": "Homam & Pooja Services, Shivalaya No 82 A Dhenupuri Housing Colony, Anjaneyar Kovil Street, Madambakkam, Chennai 600126",
+    "map_embed_url": "https://maps.google.com/maps?q=Madambakkam,Chennai&t=&z=14&ie=UTF8&iwloc=&output=embed",
+    "instagram": "#",
+    "facebook": "#",
+    "youtube": "#",
+    "logo": "brand/logo_Rbl8oDx.webp",
+    "homams_count": 2585,
+    "poojas_count": 3050,
+    "ceremonies_count": 568,
+    "kumbhabhishekam_count": 300,
+    "google_rating": "5.0",
+    "review_count": 9,
+    "footer_diya": "brand/footer_diya_petals.png",
+    "gopuram_image": "brand/gopuram_image.png",
+    "traditions_title": "Bringing Ancient Vedic Traditions Closer to Every Home",
+    "traditions_text": "Distance should never be a barrier to devotion. S.N. Homam & Pooja Services makes traditional Vedic rituals accessible through online Homam and Pooja arrangements for devotees across the world. From sacred fire rituals to special poojas and religious ceremonies, we help you participate in meaningful spiritual practices with the guidance of experienced priests.",
+    "traditions_image": "home/traditions_image_7Y8lZU1.jpg",
+    "traditions_button": "Learn More",
+    "services_title": "Our Services",
+    "services_subtitle": "Explore Our Sacred Vedic Services",
+    "approach_title": "Our Devotional Approach",
+    "approach_subtitle": "Every sacred ritual begins with devotion and follows the path of Vedic tradition.",
+    "trust_title": "Tradition, Devotion & Trust in Every Ritual",
+    "trust_subtitle": "We are committed to preserving the authenticity of Vedic traditions while making sacred rituals accessible worldwide.",
+    "videos_title": "Watch Our Pooja & Homam Videos",
+    "videos_subtitle": "Explore our traditional Vedic rituals and spiritual ceremonies through videos.",
+    "videos_button": "Watch More on Youtube",
+    "reviews_title": "Our Google Reviews",
+    "worldwide_button": "Explore Online Pooja",
+    "worldwide_pill_one": "Worldwide Services",
+    "worldwide_pill_two": "Authentic Vedic Rituals",
+    "worldwide_pill_three": "Trusted Priests",
+    "stats_label_one": "Homam",
+    "stats_label_two": "Rituals",
+    "stats_label_three": "Clients",
+    "stats_label_four": "Online Pooja",
+    "worldwide_title": "Online Pooja\nWorldwide",
+    "worldwide_text": "Connect with our Vedic services from anywhere in the world and experience the divine blessings.",
+    "worldwide_image": "home/worldwide_image_FCnWtB0.png",
+    "journey_title": "Begin Your Homam Journey",
+    "journey_text": "Choose from our traditional Homam services",
+    "journey_price_label": "Starting from",
+    "journey_price": "₹11,000",
+    "journey_button": "Explore Homam Pricing",
+    "journey_diya": "home/journey_diya.png",
+    "preserve_title": "Preserving Sacred Traditions for Generations",
+    "preserve_text": "The Vedas are the foundation of our spiritual practices. We follow traditional Vedic methods to conduct Homam, Pooja and other sacred ceremonies.",
+    "vedas_image": "home/vedas_image.png",
+    "help_title": "Need Help with Homam or Pooja?",
+    "help_text": "Connect with our team for guidance about Homam, Pooja and Vedic services.",
+    "help_image": "home/help_image.png",
+    "contact_consult_image": "contact/consultation-mandala.webp",
+    "help_button": "Contact Us",
+    "banner_services": "banners/services-reference.png",
+    "banner_events": "banners/banner_events.png",
+    "banner_mantras": "banners/banner_mantras.png",
+    "banner_online_pooja": "banners/banner_online_pooja.png",
+    "banner_locations": "banners/banner_locations.png",
+    "banner_gallery": "banners/banner_gallery.png",
+    "services_page_title": "Explore Our Services",
+    "services_page_intro": "Sacred Homam, Pooja and Vedic Services for your spiritual well-being",
+    "online_page_title": "Online Pooja",
+    "online_page_intro": "Explore our online pooja offerings and choose the rituals you wish to perform.",
+    "events_page_title": "Upcoming Events",
+    "events_page_intro": "Join our divine events and experience the blessings of the Almighty",
+    "mantras_page_title": "Divine Mantras",
+    "mantras_page_intro": "Explore sacred mantras dedicated to powerful deities and embrace the wisdom of devotional chanting.",
+    "gallery_page_title": "Sacred Moments, Beautiful Memories",
+    "gallery_page_intro": "A visual collection of our Homam, Pooja and Vedic traditions.",
+    "gallery_photos_title": "Captured Moments",
+    "gallery_videos_title": "Behind the Sacred Moments",
+    "locations_page_title": "Our Locations",
+    "locations_find_title": "Find Us in Madambakkam",
+    "about_principles_title": "Our Vedic Principles",
+    "about_principles_intro": "Our services are rooted in the timeless wisdom of the Vedas and guided by traditional Vedic practices.",
+    "kumbha_types_title": "Types of Kumbhabhishekam",
+    "kumbha_process_title": "Basic Process of Kumbhabhishekam",
+    "assistance_title": "Need Assistance?",
+    "assistance_text": "Our team is here to help you with any service-related queries.",
+    "assistance_button": "Contact Us",
+    "cart_title": "Your Cart",
+    "checkout_title": "Ritual Checkout",
+    "checkout_intro": "Enter your Sankalpam details for the Vedic priests and choose your preferred payment method.",
+    "success_title": "Payment Successful!",
+    "about_eyebrow": "ABOUT SHASTRIGAL",
+    "about_title": "S.N. Homam & Pooja Services",
+    "about_subtitle": "Preserving the essence of traditional Vedic rituals and making sacred religious practices accessible to devotees across the world through online services.",
+    "who_we_are_title": "Who We Are",
+    "who_we_are_text": "S.N. Homam & Pooja Services is dedicated to preserving the ancient Vedic traditions and bringing the divine grace to devotees worldwide. We offer authentic Homam, Pooja and religious ceremony services through online arrangements, performed by experienced Vedic priests with devotion and sincerity.",
+    "purpose_title": "Our Purpose",
+    "purpose_text": "Our primary purpose is to preserve the sanctity of Vedic rituals and make them accessible to devotees everywhere. Through our online Homam and Pooja services, we strive to:",
+    "purpose_points": "Uphold traditional Vedic practices\nProvide spiritual services globally\nSpread the divine blessings through authentic rituals",
+    "purpose_image": "about/purpose_image.png",
+    "commitment_title": "Our Commitment to Devotees",
+    "commitment_text": "We are committed to serving devotees across the globe with dedication and care. Our online platform ensures that you can participate in sacred rituals from anywhere in the world, with proper guidance and support from experienced priests.",
+    "commitment_image": "about/temple_prayer_commitment.png",
+    "about_cta_title": "Stay Connected with Our Tradition",
+    "about_cta_text": "Let us help you experience the divine through authentic Vedic rituals.",
+    "ceremonies_title": "Ceremonies",
+    "ceremonies_intro": "At Shastrigal, we perform a wide range of traditional Vedic ceremonies with precision, devotion and authenticity. Rooted in ancient scriptures and guided by experienced Vedic priests, our ceremonies are designed to bring divine blessings, remove obstacles, and ensure prosperity in every stage of life.",
+    "ceremonies_hero": "ceremonies/cer_hero_exact.png",
+    "special_occasion_title": "Special Occasion Ceremonies",
+    "special_occasion_text": "Celebrate festivals and special days with traditional rituals performed by experienced Shastrigals.",
+    "special_occasion_image": "ceremonies/special_occasion_image.png",
+    "kumbha_title": "Kumbhabhishekam Services by Shastrigal",
+    "kumbha_intro": "Kumbhabhishekam is one of the most sacred temple rituals performed to energize and consecrate a temple. This Temple Consecration Ceremony is conducted through powerful Vedic chants, homams, and sacred rituals that renew the spiritual energy of the deity. At Shastrigal, experienced priests perform traditional Temple Kumbhabhishekam ceremonies according to authentic Agama and Vedic procedures.\n\nKumbhabhishekam is usually conducted during temple renovations, new temple construction, or when the spiritual energy of the temple needs to be revitalized. During the Kumbhabhishekam Ceremony, sacred water stored in consecrated pots (Kumbams) is energized with powerful mantras and poured over the temple tower (Gopuram) and deity.\n\nIn many temples, this ritual is also referred to as Maha Kumbhabhishekam or Maha Samprokshanam, which signifies a grand and powerful consecration ceremony that restores the divine presence in the temple.",
+    "kumbha_hero": "kumbha/kumbha_hero_exact.png",
+    "kumbha_types_intro": "Kumbhabhishekam is an important Temple Re-Consecration ritual performed to energize and restore the spiritual power of a temple. According to temple traditions and Agama scriptures, there are different types of Kumbhabhishekam ceremonies depending on the temple’s condition and purpose.",
+    "prana_title": "Prana Pradishtai by Shastrigal",
+    "prana_text": "Prana Pradishtai is one of the most sacred rituals performed during the installation of a deity in a temple or home shrine. This ritual is an important part of the Temple Consecration Ceremony, where divine life energy is invoked into the idol so that it becomes spiritually energized and ready for worship.\n\nThrough powerful Vedic mantras, homams, and traditional Agama procedures, the life force (Prana) of the deity is ceremonially established in the idol. At Shastrigal, experienced Vedic priests perform Prana Pradishtai with devotion and strict adherence to traditional temple rituals.",
+    "prana_image": "kumbha/prana_exact.png",
+    "kumbha_form_title": "Planning a Kumbhabhishekam Ceremony?",
+    "kumbha_form_text": "Connect with Shastrigal to discuss your temple consecration requirements and ceremony arrangements.",
+    "contact_eyebrow": "GET IN TOUCH",
+    "contact_title": "Let's Begin Your Divine Journey",
+    "contact_subtitle": "Schedule a free consultation with our expert team.",
+    "consult_title": "Schedule a Free Consultation",
+    "consult_text": "Share your requirements with us. Our team will get back to you with the best solutions."
+  }
+},
+{
+  "model": "content.heroslide",
+  "pk": 1,
+  "fields": {
+    "mantra": "|| Om Sri Ganeshaya Namaha ||",
+    "title": "Sri Lakshmi Ganapathi Homam",
+    "subtitle": "Invoke the blessings of Lord Ganesha for removal of obstacles and success.",
+    "button_text": "Book Homam",
+    "button_link": "/services/",
+    "image": "hero/slide-1_K83ifXd.jpg",
+    "overlay_style": "dark",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "content.heroslide",
+  "pk": 2,
+  "fields": {
+    "mantra": "|| Om Sri Maha Ganapathaye Namaha ||",
+    "title": "Maha Ganapathi Homam",
+    "subtitle": "Experience the transformative power of Maha Ganapathi Homam, a spiritual ritual that removes obstacles and attracts prosperity.",
+    "button_text": "Book Homam",
+    "button_link": "/services/",
+    "image": "hero/slide-2_umaMrOl.jpg",
+    "overlay_style": "maroon",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "content.heroslide",
+  "pk": 3,
+  "fields": {
+    "mantra": "|| Om Sri Chandikayai Namaha ||",
+    "title": "Chandi Homam",
+    "subtitle": "A powerful Vedic fire ritual dedicated to Goddess Durga, invoking divine protection and removing obstacles, negative energies and evil influences.",
+    "button_text": "Book Homam",
+    "button_link": "/services/",
+    "image": "hero/slide-3_H6LpTz6.jpg",
+    "overlay_style": "dark",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "content.approachcard",
+  "pk": 1,
+  "fields": {
+    "title": "Devotee's Prayers",
+    "description": "Every sacred ritual begins with sincere prayers and devotion. Each prayer reflects the spiritual intentions and heartfelt wishes of devotees seeking divine blessings.",
+    "image": "approach/1_KAYbSAA.png",
+    "icon": "prayer",
+    "order": 1
+  }
+},
+{
+  "model": "content.approachcard",
+  "pk": 2,
+  "fields": {
+    "title": "Vedic Preparation",
+    "description": "Traditional Vedic practices form the foundation of every sacred ritual. From preparation to observance, each procedure follows the principles of ancient Vedic traditions.",
+    "image": "approach/vedic-prep.png",
+    "icon": "kalash",
+    "order": 2
+  }
+},
+{
+  "model": "content.approachcard",
+  "pk": 3,
+  "fields": {
+    "title": "Sacred Rituals",
+    "description": "Sacred rituals carry the significance of generations-old spiritual traditions. They bring devotees closer to their faith through meaningful prayers, mantras and religious observances.",
+    "image": "approach/2_9Hp7ff2.png",
+    "icon": "diya",
+    "order": 3
+  }
+},
+{
+  "model": "content.trustpoint",
+  "pk": 1,
+  "fields": {
+    "icon": "priests",
+    "title": "Experienced Vedic Priests",
+    "description": "Shastrigals trained in traditional Pathashalas perform every ritual.",
+    "order": 1
+  }
+},
+{
+  "model": "content.trustpoint",
+  "pk": 2,
+  "fields": {
+    "icon": "globe",
+    "title": "Live Video Sankalpam",
+    "description": "Join from anywhere with instant confirmation and live participation.",
+    "order": 2
+  }
+},
+{
+  "model": "content.trustpoint",
+  "pk": 3,
+  "fields": {
+    "icon": "coins",
+    "title": "Transparent Pricing",
+    "description": "Clear packages starting from ₹11,000 with no hidden charges.",
+    "order": 3
+  }
+},
+{
+  "model": "content.trustpoint",
+  "pk": 4,
+  "fields": {
+    "icon": "shield",
+    "title": "Prasadam Tracking",
+    "description": "Blessed offerings packed and delivered to your home.",
+    "order": 4
+  }
+},
+{
+  "model": "content.event",
+  "pk": 1,
+  "fields": {
+    "title": "48 Days of Divine Worship: Experience Online Pooja for Your Favourite Gods",
+    "slug": "48-days-of-divine-worship-experience-online-pooja-for-your-favourite-gods",
+    "badge": "Online Pooja Event",
+    "description": "Embark on a 48-Day Divine Worship Journey with Our Online Pooja Event! Join us for a 48-day virtual pooja experience dedicated to your favourite gods. Whether you're devoted to Lord Shiva, Goddess Lakshmi, Lord Ganesha, or any other deity, this event is designed to bring you closer to the divine from the comfort of your home.",
+    "image": "events/murugan-event.png",
+    "event_date": null,
+    "cta_text": "BOOK NOW",
+    "cta_link": "/online-pooja/",
+    "is_active": true,
+    "order": 1
+  }
+},
+{
+  "model": "content.mantra",
+  "pk": 1,
+  "fields": {
+    "name": "Varahi Ashtothram Mantra",
+    "slug": "varahi-ashtothram-mantra",
+    "short_description": "The Varahi Moola Mantra is a powerful hymn that contains the essence of all the mantras related to the goddess.",
+    "about_title": "About Goddess Varahi",
+    "about_text": "The Varahi Moola Mantra is a powerful hymn that contains the essence of all the mantras related to the goddess. Varahi Devi is the Shakti (feminine energy) and the consort of Varaha, the boar avatar of Lord Vishnu. She is associated with strength, courage, and protection, and is often worshipped for her ability to overcome obstacles and enemies.",
+    "image": "mantras/varahi-exact.png",
+    "text_english": "ōṁ namō varāhavadanāyai namaḥ |\nōṁ namō vārāhyai namaḥ |\nōṁ vararūpiṇyai namaḥ |\nōṁ krōḍānanāyai namaḥ |\nōṁ kōlamukhyai namaḥ |\nōṁ jagadambāyai namaḥ |\nōṁ taruṇyai namaḥ |\nōṁ viśveśvaryai namaḥ |\nōṁ śankhinyai namaḥ | 9 |ōṁ cakrinyai namaḥ |\nōṁ khaḍgaśūlagadāhastāyai namaḥ |\nōṁ musaladhāriṇyai namaḥ |\nōṁ halasakādi samāyuktāyai namaḥ |\nōṁ bhaktānāmabhayapradāyai namaḥ |\nōṁ iṣṭārthadāyinyai namaḥ |\nōṁ ghōrāyai namaḥ |\nōṁ mahāghōrāyai namaḥ |",
+    "text_tamil": "ஸ்ரீ வராஹி அஷ்டோத்திரம்\n\nஓம் வராஹவதனாயை நம:\nஓம் வராஹ்யை நம:\nஓம் வரரூபிண்யை நம:\nஓம் க்ரோடானனாயை நம:\nஓம் கோலமுக்யை நம:\nஓம் ஜகதம்பாயை நம:",
+    "text_hindi": "ॐ अष्टम ग्लौं नमो वराहवदनायै नमः।\nॐ अष्टम ग्लौं नमो वाराह्यै नमः।\nॐ अष्टम ग्लौं वररूपिण्यै नमः।\nॐ अष्टम ग्लौं क्रोडाननायै नमः।\nॐ अष्टम ग्लौं कोलमुख्यै नमः।\nॐ अष्टम ग्लौं जगदम्बायै नमः।",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "content.mantra",
+  "pk": 2,
+  "fields": {
+    "name": "Hanuman Ashtothram Mantra",
+    "slug": "hanuman-ashtothram-mantra",
+    "short_description": "The Hanuman Ashtottara Shatanamavali, or Hanuman Ashtothram, is a sacred mantra consisting of 108 names dedicated to Lord Hanuman.",
+    "about_title": "About Lord Hanuman",
+    "about_text": "Chanting the 108 names of Hanuman bestows courage, devotion, protection and the strength to overcome life's challenges.",
+    "image": "mantras/hanuman-exact.png",
+    "text_english": "ōṁ ānjaneyāya namaḥ |\nōṁ mahāvīrāya namaḥ |\nōṁ hanumate namaḥ |",
+    "text_tamil": "ஓம் ஆஞ்சநேயாய நம:\nஓம் மஹாவீராய நம:",
+    "text_hindi": "ॐ आञ्जनेयाय नमः।\nॐ महावीराय नमः।",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "content.mantra",
+  "pk": 3,
+  "fields": {
+    "name": "Shiva Ashtothram Mantra",
+    "slug": "shiva-ashtothram-mantra",
+    "short_description": "Chanting the Shiva Ashtothram is a form of devotional practice that helps individuals establish a deeper connection with Lord Shiva.",
+    "about_title": "About Lord Shiva",
+    "about_text": "The Shiva Ashtothram praises the auspicious names of Mahadeva, bringing inner peace, protection and spiritual clarity.",
+    "image": "mantras/shiva-exact.png",
+    "text_english": "ōṁ śivāya namaḥ |\nōṁ maheśvarāya namaḥ |\nōṁ śambhave namaḥ |",
+    "text_tamil": "ஓம் சிவாய நம:\nஓம் மஹேஸ்வராய நம:",
+    "text_hindi": "ॐ शिवाय नमः।\nॐ महेश्वराय नमः।",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "content.mantra",
+  "pk": 4,
+  "fields": {
+    "name": "Subramanya Ashtothram Mantra",
+    "slug": "subramanya-ashtothram-mantra",
+    "short_description": "Lord Subramanya is the son of supreme deities Shiva and Parvati and is the younger brother of Lord Ganesha.",
+    "about_title": "About Lord Subramanya",
+    "about_text": "Worship of Lord Subramanya grants wisdom, valour and victory over inner and outer conflicts.",
+    "image": "mantras/subramanya-exact.png",
+    "text_english": "ōṁ ṣaṇmukhāya namaḥ |\nōṁ skandāya namaḥ |\nōṁ subrahmaṇyāya namaḥ |",
+    "text_tamil": "ஓம் ஷண்முகாய நம:\nஓம் ஸ்கந்தாய நம:",
+    "text_hindi": "ॐ षण्मुखाय नमः।\nॐ स्कन्दाय नमः।",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "content.mantra",
+  "pk": 5,
+  "fields": {
+    "name": "Ganesha Ashtothram Mantra",
+    "slug": "ganesha-ashtothram-mantra",
+    "short_description": "Lord Ganesha is known as the remover of obstacles. Chanting his names is believed to help overcome challenges and obstacles.",
+    "about_title": "About Lord Ganesha",
+    "about_text": "The Ganesha Ashtothram invokes Vighnaharta for auspicious beginnings, wisdom and the removal of obstacles.",
+    "image": "mantras/ganesha-exact.png",
+    "text_english": "ōṁ gaṇeśāya namaḥ |\nōṁ vignahartrē namaḥ |\nōṁ lambodarāya namaḥ |",
+    "text_tamil": "ஓம் கணேசாய நம:\nஓம் விக்னஹர்த்ரே நம:",
+    "text_hindi": "ॐ गणेशाय नमः।\nॐ विघ्नहर्त्रे नमः।",
+    "order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "content.galleryimage",
+  "pk": 1,
+  "fields": {
+    "title": "Sacred moment 1",
+    "image": "gallery/1_uylq4qm.webp",
+    "is_featured": true,
+    "order": 1
+  }
+},
+{
+  "model": "content.galleryimage",
+  "pk": 2,
+  "fields": {
+    "title": "Sacred moment 2",
+    "image": "gallery/2_oa0Ij5s.webp",
+    "is_featured": false,
+    "order": 2
+  }
+},
+{
+  "model": "content.galleryimage",
+  "pk": 3,
+  "fields": {
+    "title": "Sacred moment 3",
+    "image": "gallery/3_1JH74pD.webp",
+    "is_featured": false,
+    "order": 3
+  }
+},
+{
+  "model": "content.galleryimage",
+  "pk": 4,
+  "fields": {
+    "title": "Sacred moment 4",
+    "image": "gallery/4_k3CbNV4.webp",
+    "is_featured": false,
+    "order": 4
+  }
+},
+{
+  "model": "content.galleryimage",
+  "pk": 5,
+  "fields": {
+    "title": "Sacred moment 5",
+    "image": "gallery/5_7i57Egb.webp",
+    "is_featured": false,
+    "order": 5
+  }
+},
+{
+  "model": "content.galleryimage",
+  "pk": 6,
+  "fields": {
+    "title": "Sacred moment 6",
+    "image": "gallery/6_MOdmt9C.png",
+    "is_featured": false,
+    "order": 6
+  }
+},
+{
+  "model": "content.galleryimage",
+  "pk": 7,
+  "fields": {
+    "title": "Sacred moment 7",
+    "image": "gallery/7_lsSjrXL.png",
+    "is_featured": false,
+    "order": 7
+  }
+},
+{
+  "model": "content.galleryvideo",
+  "pk": 1,
+  "fields": {
+    "title": "Vedic Agni Homam Ceremony",
+    "thumbnail": "videos/1_hcT1S6j.png",
+    "video_url": "",
+    "duration": "2:45",
+    "show_on_home": true,
+    "order": 1
+  }
+},
+{
+  "model": "content.galleryvideo",
+  "pk": 2,
+  "fields": {
+    "title": "Vedic Agni Homam Ceremony",
+    "thumbnail": "videos/2_vZ3qddb.png",
+    "video_url": "",
+    "duration": "2:45",
+    "show_on_home": true,
+    "order": 2
+  }
+},
+{
+  "model": "content.galleryvideo",
+  "pk": 3,
+  "fields": {
+    "title": "Vedic Agni Homam Ceremony",
+    "thumbnail": "videos/3_9dTOIwv.png",
+    "video_url": "",
+    "duration": "2:45",
+    "show_on_home": true,
+    "order": 3
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 1,
+  "fields": {
+    "name": "Pradeesh S",
+    "review_date": "August 29, 2025",
+    "rating": 5,
+    "text": "Very good service; he clearly explained the significance and reasons behind performing this homam.",
+    "initial": "PS",
+    "avatar_color": "#2f8f6b",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 2,
+  "fields": {
+    "name": "D Ph",
+    "review_date": "April 7, 2025",
+    "rating": 5,
+    "text": "Excellent Puja was done by the priests. I am so thankful that we all could participate in the Homam and it was done with proper Vedic Vidhi. I am really thankful.",
+    "initial": "DP",
+    "avatar_color": "#9B0E07",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 3,
+  "fields": {
+    "name": "Bala Krishnan",
+    "review_date": "February 7, 2025",
+    "rating": 5,
+    "text": "The priest was respectful and performed the rituals well. They are punctual and cooperative. I would definitely recommend their service.",
+    "initial": "BK",
+    "avatar_color": "#9B0E07",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 4,
+  "fields": {
+    "name": "Yalini",
+    "review_date": "1 year ago",
+    "rating": 5,
+    "text": "Exceptional Experience! We're thrilled with the outstanding service provided by Sastrigal for our Graha Pravesam ceremony! Punctual, knowledgeable, and clear explanations.",
+    "initial": "Y",
+    "avatar_color": "#1d5c4a",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 5,
+  "fields": {
+    "name": "Priya",
+    "review_date": "2 years ago",
+    "rating": 5,
+    "text": "The way of approach is too good & we have fixed it two day before, it was arranged very well & the Pooja items were well planned and also on time.",
+    "initial": "P",
+    "avatar_color": "#7a2d4a",
+    "order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 6,
+  "fields": {
+    "name": "Ram prathap",
+    "review_date": "2 years ago",
+    "rating": 5,
+    "text": "We have taken homam service. They did best in utmost all areas like by explaining all homa + mantras recite purpose. We booked 3 pandits.",
+    "initial": "RP",
+    "avatar_color": "#9B0E07",
+    "order": 6,
+    "is_active": true
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 7,
+  "fields": {
+    "name": "ST Rajesh",
+    "review_date": "2 years ago",
+    "rating": 5,
+    "text": "Ganapathi homam performed to our fullest satisfaction.",
+    "initial": "SR",
+    "avatar_color": "#1d5c4a",
+    "order": 7,
+    "is_active": true
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 8,
+  "fields": {
+    "name": "Baavna Ganesh",
+    "review_date": "2 years ago",
+    "rating": 5,
+    "text": "Mr.Sathya was very professional and answered all our queries on time. We had a great, delightful and satisfied experience overall!!! Thank You!",
+    "initial": "BG",
+    "avatar_color": "#7a2d4a",
+    "order": 8,
+    "is_active": true
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 9,
+  "fields": {
+    "name": "Karthik R",
+    "review_date": "October 18, 2025",
+    "rating": 5,
+    "text": "Authentic Vedic rituals performed with complete devotion. The priest guided us through every step of the online Homam. Highly recommend Shastrigal.",
+    "initial": "KR",
+    "avatar_color": "#2f8f6b",
+    "order": 9,
+    "is_active": true
+  }
+},
+{
+  "model": "content.location",
+  "pk": 1,
+  "fields": {
+    "name": "Homam & Pooja Services — Madambakkam",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "address": "Shivalaya No 82 A Dhenupuri Housing Colony, Anjaneyar Kovil Street, Madambakkam, Chennai 600126",
+    "phone": "+91 8825758721",
+    "image": "locations/chennai_6ba4enO.png",
+    "is_primary": true,
+    "order": 1
+  }
+},
+{
+  "model": "content.location",
+  "pk": 2,
+  "fields": {
+    "name": "Online Pooja Desk",
+    "city": "Worldwide",
+    "state": "India",
+    "address": "Live Sankalpam and video rituals arranged from Chennai for devotees across the globe.",
+    "phone": "+91 98415 58766",
+    "image": "",
+    "is_primary": false,
+    "order": 2
+  }
+},
+{
+  "model": "content.ceremonygroup",
+  "pk": 1,
+  "fields": {
+    "title": "Birth & Child Ceremonies",
+    "slug": "birth-child-ceremonies",
+    "description": "Welcoming a new life is a sacred moment. Through our Online Pooja services, families can easily arrange traditional rituals to bless the child with health, intelligence, and prosperity.",
+    "image": "ceremonies/cer_birth_exact.png",
+    "image_position": "left",
+    "order": 1
+  }
+},
+{
+  "model": "content.ceremonygroup",
+  "pk": 2,
+  "fields": {
+    "title": "Marriage Ceremonies",
+    "slug": "marriage-ceremonies",
+    "description": "Marriage is one of the most important samskaras in Hindu tradition. With our Pooja service Online, you can ensure every ritual is performed flawlessly by experienced priests.",
+    "image": "ceremonies/cer_marriage_exact.png",
+    "image_position": "right",
+    "order": 2
+  }
+},
+{
+  "model": "content.ceremonygroup",
+  "pk": 3,
+  "fields": {
+    "title": "House & Property Ceremonies",
+    "slug": "house-property-ceremonies",
+    "description": "Ensure positivity and divine energy in your home or workspace through powerful Vedic rituals. Our Online Pooja services help you organise these ceremonies with ease and authenticity.",
+    "image": "ceremonies/cer_house_exact.png",
+    "image_position": "left",
+    "order": 3
+  }
+},
+{
+  "model": "content.ceremonygroup",
+  "pk": 4,
+  "fields": {
+    "title": "Spiritual & Ancestral Ceremonies",
+    "slug": "spiritual-ancestral-ceremonies",
+    "description": "Seek blessings, remove doshas, and maintain spiritual harmony through sacred rituals. With Pooja service Online, devotees can connect with priests and perform these rituals without hassle.",
+    "image": "ceremonies/cer_spiritual_exact.png",
+    "image_position": "right",
+    "order": 4
+  }
+},
+{
+  "model": "content.ceremonyitem",
+  "pk": 1,
+  "fields": {
+    "group": 1,
+    "title": "Garbha Samrakshana Homam",
+    "subtitle": "During pregnancy & Safe childbirth",
+    "icon": "lotus",
+    "order": 1
+  }
+},
+{
+  "model": "content.ceremonyitem",
+  "pk": 2,
+  "fields": {
+    "group": 1,
+    "title": "Namakarana",
+    "subtitle": "Naming ceremony",
+    "icon": "lotus",
+    "order": 2
+  }
+},
+{
+  "model": "content.ceremonyitem",
+  "pk": 3,
+  "fields": {
+    "group": 1,
+    "title": "Annaprasana",
+    "subtitle": "First feeding",
+    "icon": "lotus",
+    "order": 3
+  }
+},
+{
+  "model": "content.ceremonyitem",
+  "pk": 4,
+  "fields": {
+    "group": 1,
+    "title": "Vidyarambham",
+    "subtitle": "Education Special Homam",
+    "icon": "lotus",
+    "order": 4
+  }
+},
+{
+  "model": "content.ceremonyitem",
+  "pk": 5,
+  "fields": {
+    "group": 2,
+    "title": "Hindu Wedding (Vivaha Homam)",
+    "subtitle": "",
+    "icon": "lotus",
+    "order": 1
+  }
+},
+{
+  "model": "content.ceremonyitem",
+  "pk": 6,
+  "fields": {
+    "group": 2,
+    "title": "Grihapravesam for newly married couples",
+    "subtitle": "",
+    "icon": "lotus",
+    "order": 2
+  }
+},
+{
+  "model": "content.ceremonyitem",
+  "pk": 7,
+  "fields": {
+    "group": 2,
+    "title": "Relationship Stability (Uma Maheshwara Homam)",
+    "subtitle": "",
+    "icon": "lotus",
+    "order": 3
+  }
+},
+{
+  "model": "content.ceremonyitem",
+  "pk": 8,
+  "fields": {
+    "group": 2,
+    "title": "Love and Marriage (Swayamvara Parvathi Homam)",
+    "subtitle": "",
+    "icon": "lotus",
+    "order": 4
+  }
+},
+{
+  "model": "content.ceremonyitem",
+  "pk": 9,
+  "fields": {
+    "group": 3,
+    "title": "Bhoomi Pooja (Land worship, Vastu Shanti, Japam)",
+    "subtitle": "",
+    "icon": "lotus",
+    "order": 1
+  }
+},
+{
+  "model": "content.ceremonyitem",
+  "pk": 10,
+  "fields": {
+    "group": 3,
+    "title": "Vastu Shanti (Vastu Homam)",
+    "subtitle": "",
+    "icon": "lotus",
+    "order": 2
+  }
+},
+{
+  "model": "content.ceremonyitem",
+  "pk": 11,
+  "fields": {
+    "group": 3,
+    "title": "Hotel Opening Pooja (Annapurna Homam)",
+    "subtitle": "",
+    "icon": "lotus",
+    "order": 3
+  }
+},
+{
+  "model": "content.ceremonyitem",
+  "pk": 12,
+  "fields": {
+    "group": 3,
+    "title": "Jewellery shop opening Pooja (Lakshmi Kubera Homam)",
+    "subtitle": "",
+    "icon": "lotus",
+    "order": 4
+  }
+},
+{
+  "model": "content.ceremonyitem",
+  "pk": 13,
+  "fields": {
+    "group": 4,
+    "title": "Pitru Tarpanam & Shraddha",
+    "subtitle": "",
+    "icon": "lotus",
+    "order": 1
+  }
+},
+{
+  "model": "content.ceremonyitem",
+  "pk": 14,
+  "fields": {
+    "group": 4,
+    "title": "Amavasya & Pournami Poojas (Ayyappan Deiv Homam)",
+    "subtitle": "",
+    "icon": "lotus",
+    "order": 2
+  }
+},
+{
+  "model": "content.ceremonyitem",
+  "pk": 15,
+  "fields": {
+    "group": 4,
+    "title": "Navagraha Shanti Homam (Navagraha Homam)",
+    "subtitle": "",
+    "icon": "lotus",
+    "order": 3
+  }
+},
+{
+  "model": "content.ceremonyitem",
+  "pk": 16,
+  "fields": {
+    "group": 4,
+    "title": "Rahu-Ketu / Kalasarpa Shanti",
+    "subtitle": "",
+    "icon": "lotus",
+    "order": 4
+  }
+},
+{
+  "model": "content.kumbhatype",
+  "pk": 1,
+  "fields": {
+    "title": "Aavarthana Kumbhabhishekam",
+    "description": "This type of Temple Kumbhabhishekam is performed periodically to renew the spiritual energy of the temple. It is usually conducted once every 12 years.",
+    "image": "kumbha/type1_aavarthana.png",
+    "order": 1
+  }
+},
+{
+  "model": "content.kumbhatype",
+  "pk": 2,
+  "fields": {
+    "title": "Anavarthana Kumbhabhishekam",
+    "description": "Anavarthana Kumbhabhishekam Ceremony is performed when a new temple is constructed and the deity is installed for the first time.",
+    "image": "kumbha/type2_anavarthana.png",
+    "order": 2
+  }
+},
+{
+  "model": "content.kumbhatype",
+  "pk": 3,
+  "fields": {
+    "title": "Punaravarthana Kumbhabhishekam",
+    "description": "This Temple Re-Consecration ritual is performed when a temple undergoes renovation or restoration.",
+    "image": "kumbha/type3_punaravarthana.png",
+    "order": 3
+  }
+},
+{
+  "model": "content.kumbhatype",
+  "pk": 4,
+  "fields": {
+    "title": "Antharitha Kumbhabhishekam",
+    "description": "Antharitha Hindu Temple Kumbhabhishekam is performed when temple worship has been interrupted for a long period.",
+    "image": "kumbha/type4_antharitha.png",
+    "order": 4
+  }
+},
+{
+  "model": "content.kumbhaprocessstep",
+  "pk": 1,
+  "fields": {
+    "title": "Temple Purification (Alaya Shuddhi)",
+    "image": "kumbha/process/1_yS2IaEL.png",
+    "order": 1
+  }
+},
+{
+  "model": "content.kumbhaprocessstep",
+  "pk": 2,
+  "fields": {
+    "title": "Ganapathi Homam",
+    "image": "kumbha/process/2_6DJh3eD.png",
+    "order": 2
+  }
+},
+{
+  "model": "content.kumbhaprocessstep",
+  "pk": 3,
+  "fields": {
+    "title": "Yagasala Preparation",
+    "image": "kumbha/process/3_rSjedDi.png",
+    "order": 3
+  }
+},
+{
+  "model": "content.kumbhaprocessstep",
+  "pk": 4,
+  "fields": {
+    "title": "Kumbha Sthapanam",
+    "image": "kumbha/process/4_cqRLUKs.png",
+    "order": 4
+  }
+},
+{
+  "model": "content.kumbhaprocessstep",
+  "pk": 5,
+  "fields": {
+    "title": "Homams and Vedic Chanting",
+    "image": "kumbha/process/5_0UbhnR6.png",
+    "order": 5
+  }
+},
+{
+  "model": "content.kumbhaprocessstep",
+  "pk": 6,
+  "fields": {
+    "title": "Final Kumbhabhishekam Ceremony",
+    "image": "kumbha/process/6_LD7R0hU.png",
+    "order": 6
+  }
+},
+{
+  "model": "content.kumbhaprocessstep",
+  "pk": 7,
+  "fields": {
+    "title": "Maha Deeparadhana",
+    "image": "kumbha/process/7_vjTZTmA.png",
+    "order": 7
+  }
+},
+{
+  "model": "content.vedicprinciple",
+  "pk": 1,
+  "fields": {
+    "title": "Vedic Tradition",
+    "image": "about/principle-1_f7e1TU0.png",
+    "order": 1
+  }
+},
+{
+  "model": "content.vedicprinciple",
+  "pk": 2,
+  "fields": {
+    "title": "Sacred Scriptures",
+    "image": "about/principle-3_XhAhSTK.png",
+    "order": 2
+  }
+},
+{
+  "model": "content.vedicprinciple",
+  "pk": 3,
+  "fields": {
+    "title": "Traditional Rituals",
+    "image": "about/principle-4_VXvtWYS.png",
+    "order": 3
+  }
+},
+{
+  "model": "content.vedicprinciple",
+  "pk": 4,
+  "fields": {
+    "title": "Devotional Commitment",
+    "image": "about/commitment_image.png",
+    "order": 4
+  }
+},
+{
+  "model": "content.abouthighlight",
+  "pk": 1,
+  "fields": {
+    "title": "Worldwide Online Services",
+    "order": 1
+  }
+},
+{
+  "model": "content.abouthighlight",
+  "pk": 2,
+  "fields": {
+    "title": "Dedicated Support",
+    "order": 2
+  }
+},
+{
+  "model": "content.abouthighlight",
+  "pk": 3,
+  "fields": {
+    "title": "Authentic Vedic Rituals",
+    "order": 3
+  }
+},
+{
+  "model": "content.abouthighlight",
+  "pk": 4,
+  "fields": {
+    "title": "Spiritual Well-being",
+    "order": 4
+  }
+},
+{
+  "model": "content.homehighlight",
+  "pk": 5,
+  "fields": {
+    "title": "Traditional Vedic Practices",
+    "description": "",
+    "icon": "plant",
+    "order": 1
+  }
+},
+{
+  "model": "content.homehighlight",
+  "pk": 6,
+  "fields": {
+    "title": "Experienced Priests",
+    "description": "",
+    "icon": "priests",
+    "order": 2
+  }
+},
+{
+  "model": "content.homehighlight",
+  "pk": 7,
+  "fields": {
+    "title": "Convenient Online Services",
+    "description": "",
+    "icon": "shop",
+    "order": 3
+  }
+},
+{
+  "model": "content.homehighlight",
+  "pk": 8,
+  "fields": {
+    "title": "Worldwide Devotee Support",
+    "description": "",
+    "icon": "globe",
+    "order": 4
+  }
+},
+{
+  "model": "content.navigationlink",
+  "pk": 1,
+  "fields": {
+    "area": "header",
+    "label": "Home",
+    "url": "/",
+    "order": 0,
+    "is_active": true
+  }
+},
+{
+  "model": "content.navigationlink",
+  "pk": 2,
+  "fields": {
+    "area": "header",
+    "label": "Events",
+    "url": "/events/",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "content.navigationlink",
+  "pk": 3,
+  "fields": {
+    "area": "header",
+    "label": "Services",
+    "url": "/services/",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "content.navigationlink",
+  "pk": 4,
+  "fields": {
+    "area": "header",
+    "label": "Locations",
+    "url": "/locations/",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "content.navigationlink",
+  "pk": 5,
+  "fields": {
+    "area": "header",
+    "label": "Mantras",
+    "url": "/mantras/",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "content.navigationlink",
+  "pk": 6,
+  "fields": {
+    "area": "header",
+    "label": "Gallery",
+    "url": "/gallery/",
+    "order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "content.navigationlink",
+  "pk": 7,
+  "fields": {
+    "area": "header",
+    "label": "About Us",
+    "url": "/about/",
+    "order": 6,
+    "is_active": true
+  }
+},
+{
+  "model": "content.navigationlink",
+  "pk": 8,
+  "fields": {
+    "area": "header",
+    "label": "Contact Us",
+    "url": "/contact/",
+    "order": 7,
+    "is_active": true
+  }
+},
+{
+  "model": "content.navigationlink",
+  "pk": 9,
+  "fields": {
+    "area": "footer_quick",
+    "label": "Home",
+    "url": "/",
+    "order": 0,
+    "is_active": true
+  }
+},
+{
+  "model": "content.navigationlink",
+  "pk": 10,
+  "fields": {
+    "area": "footer_quick",
+    "label": "Events",
+    "url": "/events/",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "content.navigationlink",
+  "pk": 11,
+  "fields": {
+    "area": "footer_quick",
+    "label": "Services",
+    "url": "/services/",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "content.navigationlink",
+  "pk": 12,
+  "fields": {
+    "area": "footer_quick",
+    "label": "Online Pooja",
+    "url": "/online-pooja/",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "content.navigationlink",
+  "pk": 13,
+  "fields": {
+    "area": "footer_more",
+    "label": "Mantras",
+    "url": "/mantras/",
+    "order": 0,
+    "is_active": true
+  }
+},
+{
+  "model": "content.navigationlink",
+  "pk": 14,
+  "fields": {
+    "area": "footer_more",
+    "label": "Gallery",
+    "url": "/gallery/",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "content.navigationlink",
+  "pk": 15,
+  "fields": {
+    "area": "footer_more",
+    "label": "About Us",
+    "url": "/about/",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "content.navigationlink",
+  "pk": 16,
+  "fields": {
+    "area": "footer_more",
+    "label": "Contact Us",
+    "url": "/contact/",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 1,
+  "fields": {
+    "page": "home",
+    "key": "hero",
+    "title": "Hero banner",
+    "order": 0,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 2,
+  "fields": {
+    "page": "home",
+    "key": "purpose",
+    "title": "Spiritual purpose",
+    "order": 1,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 3,
+  "fields": {
+    "page": "home",
+    "key": "services",
+    "title": "Our services",
+    "order": 2,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 4,
+  "fields": {
+    "page": "home",
+    "key": "worldwide",
+    "title": "Online Pooja Worldwide",
+    "order": 3,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 5,
+  "fields": {
+    "page": "home",
+    "key": "statistics",
+    "title": "Statistics",
+    "order": 4,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 6,
+  "fields": {
+    "page": "home",
+    "key": "approach",
+    "title": "Devotional approach",
+    "order": 5,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 7,
+  "fields": {
+    "page": "home",
+    "key": "trust",
+    "title": "Tradition and trust",
+    "order": 6,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 8,
+  "fields": {
+    "page": "home",
+    "key": "journey",
+    "title": "Homam journey and Vedas",
+    "order": 7,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 9,
+  "fields": {
+    "page": "home",
+    "key": "videos",
+    "title": "Videos",
+    "order": 8,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 10,
+  "fields": {
+    "page": "home",
+    "key": "reviews",
+    "title": "Google reviews",
+    "order": 9,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 11,
+  "fields": {
+    "page": "home",
+    "key": "help",
+    "title": "Help banner",
+    "order": 10,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 12,
+  "fields": {
+    "page": "about",
+    "key": "banner",
+    "title": "Banner",
+    "order": 0,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 13,
+  "fields": {
+    "page": "about",
+    "key": "cta",
+    "title": "Cta",
+    "order": 1,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 14,
+  "fields": {
+    "page": "ceremonies",
+    "key": "introduction",
+    "title": "Introduction",
+    "order": 0,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 15,
+  "fields": {
+    "page": "ceremonies",
+    "key": "ceremony_groups",
+    "title": "Ceremony Groups",
+    "order": 1,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 16,
+  "fields": {
+    "page": "ceremonies",
+    "key": "special_occasion",
+    "title": "Special Occasion",
+    "order": 2,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 17,
+  "fields": {
+    "page": "contact",
+    "key": "banner",
+    "title": "Banner",
+    "order": 0,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 18,
+  "fields": {
+    "page": "contact",
+    "key": "contact_cards",
+    "title": "Contact Cards",
+    "order": 1,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 19,
+  "fields": {
+    "page": "contact",
+    "key": "enquiry_form",
+    "title": "Enquiry Form",
+    "order": 2,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 20,
+  "fields": {
+    "page": "contact",
+    "key": "map",
+    "title": "Map",
+    "order": 3,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 21,
+  "fields": {
+    "page": "contact",
+    "key": "assistance",
+    "title": "Assistance",
+    "order": 4,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 22,
+  "fields": {
+    "page": "events",
+    "key": "banner",
+    "title": "Banner",
+    "order": 0,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 23,
+  "fields": {
+    "page": "events",
+    "key": "events",
+    "title": "Events",
+    "order": 1,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 24,
+  "fields": {
+    "page": "gallery",
+    "key": "banner",
+    "title": "Banner",
+    "order": 0,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 25,
+  "fields": {
+    "page": "gallery",
+    "key": "photos",
+    "title": "Photos",
+    "order": 1,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 26,
+  "fields": {
+    "page": "gallery",
+    "key": "videos",
+    "title": "Videos",
+    "order": 2,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 27,
+  "fields": {
+    "page": "kumbhabhishekam",
+    "key": "introduction",
+    "title": "Introduction",
+    "order": 0,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 28,
+  "fields": {
+    "page": "kumbhabhishekam",
+    "key": "types",
+    "title": "Types",
+    "order": 1,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 29,
+  "fields": {
+    "page": "kumbhabhishekam",
+    "key": "prana",
+    "title": "Prana",
+    "order": 2,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 30,
+  "fields": {
+    "page": "kumbhabhishekam",
+    "key": "process",
+    "title": "Process",
+    "order": 3,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 31,
+  "fields": {
+    "page": "kumbhabhishekam",
+    "key": "enquiry_form",
+    "title": "Enquiry Form",
+    "order": 4,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 32,
+  "fields": {
+    "page": "locations",
+    "key": "banner",
+    "title": "Banner",
+    "order": 0,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 33,
+  "fields": {
+    "page": "locations",
+    "key": "locations",
+    "title": "Locations",
+    "order": 1,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 34,
+  "fields": {
+    "page": "locations",
+    "key": "map",
+    "title": "Map",
+    "order": 2,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 35,
+  "fields": {
+    "page": "mantras",
+    "key": "banner",
+    "title": "Banner",
+    "order": 0,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 36,
+  "fields": {
+    "page": "mantras",
+    "key": "mantras",
+    "title": "Mantras",
+    "order": 1,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 37,
+  "fields": {
+    "page": "mantra_detail",
+    "key": "banner",
+    "title": "Banner",
+    "order": 0,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 38,
+  "fields": {
+    "page": "mantra_detail",
+    "key": "detail",
+    "title": "Detail",
+    "order": 1,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 39,
+  "fields": {
+    "page": "online_pooja",
+    "key": "banner",
+    "title": "Banner",
+    "order": 0,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 40,
+  "fields": {
+    "page": "online_pooja",
+    "key": "listings",
+    "title": "Listings",
+    "order": 1,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 41,
+  "fields": {
+    "page": "services",
+    "key": "banner",
+    "title": "Banner",
+    "order": 0,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 42,
+  "fields": {
+    "page": "services",
+    "key": "listings",
+    "title": "Listings",
+    "order": 1,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 43,
+  "fields": {
+    "page": "service_detail",
+    "key": "detail",
+    "title": "Detail",
+    "order": 0,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+},
+{
+  "model": "content.pagesection",
+  "pk": 44,
+  "fields": {
+    "page": "service_detail",
+    "key": "benefits",
+    "title": "Benefits",
+    "order": 1,
+    "is_visible": true,
+    "theme": "original",
+    "spacing": "original"
+  }
+}
+]
