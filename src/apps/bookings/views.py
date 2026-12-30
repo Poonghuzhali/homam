@@ -10,6 +10,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.crypto import get_random_string
+from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
 from apps.catalog.models import PanditOption, Service
@@ -150,6 +151,7 @@ def update_cart(request):
     return redirect("bookings:cart")
 
 
+@never_cache
 def cart_view(request):
     items, subtotal = _cart_items(request)
     return render(
@@ -274,10 +276,11 @@ def checkout(request):
         return redirect("bookings:checkout_page")
 
     if order.status == Order.Status.PAID and order.razorpay_payment_id == payment_id:
-        request.session["cart"] = {}
+        request.session.pop("cart", None)
         request.session.pop("pending_booking_id", None)
         request.session["confirmed_booking_id"] = order.booking_id
         request.session.modified = True
+        request.session.save()
         return redirect("bookings:payment_success", booking_id=order.booking_id)
 
     try:
@@ -310,13 +313,15 @@ def checkout(request):
             send_confirmation = True
     if send_confirmation:
         send_booking_emails(locked)
-    request.session["cart"] = {}
+    request.session.pop("cart", None)
     request.session.pop("pending_booking_id", None)
     request.session["confirmed_booking_id"] = order.booking_id
     request.session.modified = True
+    request.session.save()
     return redirect("bookings:payment_success", booking_id=order.booking_id)
 
 
+@never_cache
 def checkout_page(request):
     items, subtotal = _cart_items(request)
     if not items:
@@ -325,8 +330,14 @@ def checkout_page(request):
     return render(request, "bookings/checkout.html", _checkout_context(request, items, subtotal))
 
 
+@never_cache
 def payment_success(request, booking_id):
     if request.session.get("confirmed_booking_id") != booking_id:
         return redirect("catalog:services")
     order = get_object_or_404(Order, booking_id=booking_id, status=Order.Status.PAID)
+    if request.session.get("cart") or request.session.get("pending_booking_id"):
+        request.session.pop("cart", None)
+        request.session.pop("pending_booking_id", None)
+        request.session.modified = True
+        request.session.save()
     return render(request, "bookings/success.html", {"order": order})
