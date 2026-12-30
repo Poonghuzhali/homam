@@ -38,4 +38,29 @@ if Service.objects.count() == 0 or SiteSetting.objects.count() == 0:
     print(f'Loaded OK: {Service.objects.count()} services.')
 else:
     print(f'Database already seeded ({Service.objects.count()} services); skipping loaddata.')
+
+from django.contrib.auth import get_user_model
+su_user = os.getenv('DJANGO_SUPERUSER_USERNAME', '').strip()
+su_email = os.getenv('DJANGO_SUPERUSER_EMAIL', '').strip()
+su_pass = os.getenv('DJANGO_SUPERUSER_PASSWORD', '').strip()
+if su_user and su_pass:
+    User = get_user_model()
+    u, created = User.objects.get_or_create(
+        username=su_user,
+        defaults={'email': su_email, 'is_staff': True, 'is_superuser': True},
+    )
+    if created:
+        u.set_password(su_pass)
+        u.save()
+        print(f'Created superuser: {su_user}')
+    elif os.getenv('DJANGO_SUPERUSER_RESET', '').lower() in ('1', 'true', 'yes'):
+        u.is_staff = True
+        u.is_superuser = True
+        if su_email:
+            u.email = su_email
+        u.set_password(su_pass)
+        u.save()
+        print(f'Reset superuser password: {su_user}')
+    else:
+        print(f'Superuser {su_user} already exists; skipping.')
 "
