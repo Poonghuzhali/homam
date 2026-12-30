@@ -1,9 +1,3 @@
-databases:
-  - name: homam-db
-    plan: free
-    databaseName: homam_pooja
-    user: homam_user
-
 services:
   - type: web
     name: homam-pooja
@@ -19,9 +13,7 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: DATABASE_URL
-        fromDatabase:
-          name: homam-db
-          property: connectionString
+        sync: false
       - key: SERVE_MEDIA
         value: "True"
       - key: SEED_ON_BUILD
