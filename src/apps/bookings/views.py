@@ -1,4 +1,5 @@
 from decimal import Decimal
+import logging
 from datetime import date, datetime, timedelta
 
 from django.conf import settings
@@ -17,6 +18,8 @@ from .emails import send_booking_emails
 from .forms import BookingDetailsForm
 from .payment import PaymentError, api, configured, verify_signature
 from .models import Order, OrderItem, PaymentTransaction
+
+logger = logging.getLogger(__name__)
 
 
 def _min_ritual_date() -> date:
@@ -238,35 +241,66 @@ def payment_event(request):
 @require_POST
 def checkout(request):
     booking_id = request.session.get("pending_booking_id")
-    order_id = request.POST.get("razorpay_order_id", "")
-    payment_id = request.POST.get("razorpay_payment_id", "")
-    signature = request.POST.get("razorpay_signature", "")
-    if not booking_id or not verify_signature(order_id, payment_id, signature):
+    order_id = (request.POST.get("razorpay_order_id") or "").strip()
+    payment_id = (request.POST.get("razorpay_payment_id") or "").strip()
+    signature = (request.POST.get("razorpay_signature") or "").strip()
+
+    if not (order_id and payment_id and signature):
+        logger.warning(
+            "Checkout verification missing fields: order_id=%s payment_id=%s has_sig=%s session_booking=%s",
+            bool(order_id), bool(payment_id), bool(signature), bool(booking_id),
+        )
         messages.error(request, "Payment verification failed. Please retry checkout.")
         return redirect("bookings:checkout_page")
-    order = Order.objects.filter(booking_id=booking_id, razorpay_order_id=order_id).first()
+
+    if not verify_signature(order_id, payment_id, signature):
+        logger.warning(
+            "Checkout signature mismatch: order_id=%s payment_id=%s session_booking=%s",
+            order_id, payment_id, booking_id,
+        )
+        messages.error(request, "Payment verification failed. Please retry checkout.")
+        return redirect("bookings:checkout_page")
+
+    order = Order.objects.filter(razorpay_order_id=order_id).first()
+    if booking_id and order and order.booking_id != booking_id:
+        logger.warning(
+            "Checkout booking mismatch: session=%s db=%s order_id=%s",
+            booking_id, order.booking_id, order_id,
+        )
+        order = Order.objects.filter(booking_id=booking_id, razorpay_order_id=order_id).first()
     if not order:
+        logger.warning("Checkout order not found for razorpay_order_id=%s", order_id)
         messages.error(request, "Booking and payment order did not match.")
         return redirect("bookings:checkout_page")
+
     if order.status == Order.Status.PAID and order.razorpay_payment_id == payment_id:
+        request.session["cart"] = {}
+        request.session.pop("pending_booking_id", None)
         request.session["confirmed_booking_id"] = order.booking_id
+        request.session.modified = True
         return redirect("bookings:payment_success", booking_id=order.booking_id)
-    if order.status != Order.Status.PENDING:
-        messages.error(request, "This payment order can no longer be completed.")
-        return redirect("bookings:checkout_page")
+
     try:
         payment = api("GET", f"payments/{payment_id}")
     except PaymentError as exc:
+        logger.exception("Checkout Razorpay fetch failed for %s: %s", payment_id, exc)
         messages.error(request, str(exc))
         return redirect("bookings:checkout_page")
+
     if (payment.get("order_id") != order_id or payment.get("status") != "captured"
             or payment.get("currency") != "INR" or payment.get("amount") != int(order.total * 100)):
+        logger.warning(
+            "Checkout payment check failed for %s: order=%s status=%s currency=%s amount=%s expected=%s",
+            payment_id, payment.get("order_id"), payment.get("status"),
+            payment.get("currency"), payment.get("amount"), int(order.total * 100),
+        )
         messages.error(request, "Payment is not captured for the expected amount.")
         return redirect("bookings:checkout_page")
+
     send_confirmation = False
     with transaction.atomic():
         locked = Order.objects.select_for_update().get(pk=order.pk)
-        if locked.status == Order.Status.PENDING:
+        if locked.status != Order.Status.PAID:
             locked.status = Order.Status.PAID
             locked.razorpay_payment_id = payment_id
             locked.save(update_fields=["status", "razorpay_payment_id"])
@@ -279,6 +313,7 @@ def checkout(request):
     request.session["cart"] = {}
     request.session.pop("pending_booking_id", None)
     request.session["confirmed_booking_id"] = order.booking_id
+    request.session.modified = True
     return redirect("bookings:payment_success", booking_id=order.booking_id)
 
 

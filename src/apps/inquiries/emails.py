@@ -40,12 +40,12 @@ def send_new_inquiry_notification(inquiry) -> bool:
     customer_email = (inquiry.email or "").strip()
     reply_to = [customer_email] if customer_email else []
     safe_name = (inquiry.name or "Customer").replace('"', "").replace("<", "").replace(">", "").strip()
-    sender_label = f"{safe_name} via Homam & Pooja"
+    sender_label = f"{safe_name} ({customer_email})" if customer_email else safe_name
     sender_addr = settings.EMAIL_HOST_USER or (recipients[0] if recipients else "")
     html_body = render_to_string("emails/message.html", {"title": "New enquiry", "body": body})
 
     return send_site_email(
-        subject=f"{kind_label} enquiry — {inquiry.name} ({customer_email or 'no email'})",
+        subject=f"{kind_label} enquiry from {inquiry.name} <{customer_email or 'no email'}>",
         body=body,
         html_body=html_body,
         to=recipients,

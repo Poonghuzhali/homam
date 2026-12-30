@@ -111,5 +111,6 @@ def send_booking_confirmation_to_customer(order) -> bool:
 
 def send_booking_emails(order):
     """Notify admin and customer; failures are logged independently."""
-    send_new_booking_notification(order)
-    send_booking_confirmation_to_customer(order)
+    admin_sent = send_new_booking_notification(order)
+    customer_sent = send_booking_confirmation_to_customer(order)
+    return admin_sent, customer_sent

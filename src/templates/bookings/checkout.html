@@ -137,6 +137,7 @@
         return data;
       });
     }).then(function (created) {
+      var paymentCompleted = false;
       var options = {
         key: created.key,
         order_id: created.order_id,
@@ -146,6 +147,9 @@
         description: "Ritual booking",
         image: "{% static 'images/logo.webp' %}",
         handler: function (response) {
+          paymentCompleted = true;
+          payBtn.disabled = true;
+          payBtn.textContent = "Verifying payment…";
           document.getElementById("razorpay_payment_id").value = response.razorpay_payment_id || "";
           document.getElementById("razorpay_order_id").value = response.razorpay_order_id || "";
           document.getElementById("razorpay_signature").value = response.razorpay_signature || "";
@@ -165,6 +169,7 @@
           paylater: false
         },
         modal: { ondismiss: function () {
+          if (paymentCompleted) return;
           reportPaymentEvent("cancelled");
           payBtn.disabled = false;
           payBtn.textContent = "Pay with Razorpay";
@@ -172,6 +177,7 @@
       };
       var rzp = new Razorpay(options);
       rzp.on("payment.failed", function (response) {
+        if (paymentCompleted) return;
         reportPaymentEvent("failed");
         payBtn.disabled = false;
         payBtn.textContent = "Pay with Razorpay";
