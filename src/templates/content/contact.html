@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% load static cms %}
+{% block title %}Contact Us | Homam &amp; Pooja{% endblock %}
+{% block content %}
+{% page_section "banner" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="banner" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="contact-hero">
+  <div class="contact-hero__copy">
+    <p class="contact-hero__eyebrow">{{ site.contact_eyebrow }}</p>
+    <h1 class="contact-hero__title">{% contact_hero_heading site.contact_title %}</h1>
+    <div class="contact-hero__divider" aria-hidden="true">
+      <span class="contact-hero__rule"></span>
+      <span class="contact-hero__lotus">
+        <svg viewBox="0 0 28 24" width="18" height="16" fill="#C99A45">
+          <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+          <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+          <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+        </svg>
+      </span>
+      <span class="contact-hero__rule"></span>
+    </div>
+    <p class="contact-hero__sub">{{ site.contact_subtitle }}</p>
+  </div>
+  <svg class="contact-hero__wave" viewBox="0 0 1440 52" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,44 C360,12 1080,12 1440,44 L1440,52 L0,52 Z" fill="#fff"/>
+    <path d="M0,44 C360,12 1080,12 1440,44" fill="none" stroke="#e8c87e" stroke-width="2"/>
+  </svg>
+</section>
+{% endif %}
+
+{% page_section "contact_cards" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="contact_cards" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="contact-arches">
+  <article class="contact-arch">
+    <svg class="contact-arch__shape" viewBox="0 0 320 250" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 3,250 L 3,106 C 3,92 14,82 29,78 C 36,54 57,42 76,44 C 89,20 112,13 132,17 C 144,7 154,3 160,1 C 166,3 176,7 188,17 C 208,13 231,20 244,44 C 263,42 284,54 291,78 C 306,82 317,92 317,106 L 317,250 Z"
+            fill="#960e07" stroke="#c9933a" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 9,250 L 9,109 C 9,97 19,88 33,84 C 40,62 60,50 78,52 C 91,29 113,22 132,26 C 144,16 154,11 160,9 C 166,11 176,16 188,26 C 207,22 229,29 242,52 C 260,50 280,62 287,84 C 301,88 311,97 311,109 L 311,250"
+            fill="none" stroke="#e9c570" stroke-width="1.3" stroke-linejoin="round"/>
+    </svg>
+    <div class="contact-arch__fill">
+      <div class="contact-arch__icon contact-arch__icon--ring">{% site_icon "pin" %}</div>
+      <h3>Our Address</h3>
+      <p>{{ site.address|default:"Homam & Pooja Services, Shivalaya No 82 A Dhenupuri Housing Colony, Anjaneyar Kovil Street, Madambakkam, Chennai 600126" }}</p>
+    </div>
+  </article>
+  <article class="contact-arch">
+    <svg class="contact-arch__shape" viewBox="0 0 320 250" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 3,250 L 3,106 C 3,92 14,82 29,78 C 36,54 57,42 76,44 C 89,20 112,13 132,17 C 144,7 154,3 160,1 C 166,3 176,7 188,17 C 208,13 231,20 244,44 C 263,42 284,54 291,78 C 306,82 317,92 317,106 L 317,250 Z"
+            fill="#960e07" stroke="#c9933a" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 9,250 L 9,109 C 9,97 19,88 33,84 C 40,62 60,50 78,52 C 91,29 113,22 132,26 C 144,16 154,11 160,9 C 166,11 176,16 188,26 C 207,22 229,29 242,52 C 260,50 280,62 287,84 C 301,88 311,97 311,109 L 311,250"
+            fill="none" stroke="#e9c570" stroke-width="1.3" stroke-linejoin="round"/>
+    </svg>
+    <div class="contact-arch__fill">
+      <div class="contact-arch__icon">{% site_icon "phone" %}</div>
+      <h3>Phone</h3>
+      <p class="contact-arch__phones">
+        <a href="tel:{{ site.phone_primary }}">{{ site.phone_primary|default:"+91 8825758721" }}</a>
+        <a href="tel:{{ site.phone_secondary }}">{{ site.phone_secondary|default:"+91 98415 58766" }}</a>
+      </p>
+    </div>
+  </article>
+  <article class="contact-arch">
+    <svg class="contact-arch__shape" viewBox="0 0 320 250" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 3,250 L 3,106 C 3,92 14,82 29,78 C 36,54 57,42 76,44 C 89,20 112,13 132,17 C 144,7 154,3 160,1 C 166,3 176,7 188,17 C 208,13 231,20 244,44 C 263,42 284,54 291,78 C 306,82 317,92 317,106 L 317,250 Z"
+            fill="#960e07" stroke="#c9933a" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 9,250 L 9,109 C 9,97 19,88 33,84 C 40,62 60,50 78,52 C 91,29 113,22 132,26 C 144,16 154,11 160,9 C 166,11 176,16 188,26 C 207,22 229,29 242,52 C 260,50 280,62 287,84 C 301,88 311,97 311,109 L 311,250"
+            fill="none" stroke="#e9c570" stroke-width="1.3" stroke-linejoin="round"/>
+    </svg>
+    <div class="contact-arch__fill">
+      <div class="contact-arch__icon">{% site_icon "envelope" %}</div>
+      <h3>Email</h3>
+      <p class="contact-arch__mail"><a href="mailto:{{ site.email }}">{{ site.email|default:"sesha.sathya@gmail.com"|cut:"@gmail.com" }}@<br>gmail.com</a></p>
+    </div>
+  </article>
+</section>
+{% endif %}
+
+{% page_section "enquiry_form" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="enquiry_form" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="contact-consult">
+  <div class="contact-consult__panel">
+    <div class="contact-consult__art">
+      <img class="contact-consult__photo" src="{% cms_img site 'contact_consult_image' 'images/approach-ritual.jpg' %}" alt="">
+      <div class="contact-consult__copy">
+        <h2 class="contact-consult__title">
+          Schedule a
+          <span class="consult-gold-big">Free</span>
+          <span class="consult-gold-sub">Consultation</span>
+        </h2>
+        <div class="contact-consult__divider" aria-hidden="true">
+          <span class="consult-rule"></span>
+          <span class="consult-lotus">
+            <svg viewBox="0 0 28 24" width="18" height="16" fill="#FBC158">
+              <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+              <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+              <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+            </svg>
+          </span>
+          <span class="consult-rule"></span>
+        </div>
+        <p class="contact-consult__text">{{ site.consult_text }}</p>
+      </div>
+    </div>
+    <form class="contact-consult__form" method="post" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="contact-form-errors">{{ form.non_field_errors }}</div>{% endif %}
+      {% include "includes/contact_form_field.html" with field=form.name icon="user" %}
+      {% include "includes/contact_form_field.html" with field=form.phone icon="phone" %}
+      {% include "includes/contact_form_field.html" with field=form.email icon="envelope" %}
+      {% include "includes/contact_form_field.html" with field=form.pooja_name icon="star" %}
+      {% include "includes/contact_form_field.html" with field=form.preferred_date icon="calendar" full=True %}
+      {% include "includes/contact_form_field.html" with field=form.message icon="message" full=True %}
+      <button class="btn btn-maroon contact-consult__submit" type="submit">SUBMIT ENQUIRY <span aria-hidden="true">&rarr;</span></button>
+    </form>
+  </div>
+</section>
+{% endif %}
+
+{% page_section "map" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="map" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="contact-map-band">
+  <img class="contact-map__gopuram" src="{% static 'images/contact-gopuram-fragment.png' %}" alt="">
+  <div class="contact-map">
+    <div class="contact-map__copy">
+      <div class="contact-map__divider" aria-hidden="true">
+        <span class="map-rule"></span>
+        <span class="map-temple">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="#C99A45">
+            <path d="M11 2h2v2h1v2h1v2h2v14h-3v-5a2 2 0 0 0-4 0v5H7V8h2V6h1V4h1V2zm-1 9v2h1.5v-2H10zm2.5 0v2H14v-2h-1.5z"/>
+          </svg>
+        </span>
+        <span class="map-rule"></span>
+      </div>
+      <h2>Visit Our Location</h2>
+      <p>{{ site.address }}</p>
+      <a class="btn contact-map__directions" href="https://maps.google.com/?q=Madambakkam+Chennai" target="_blank" rel="noopener">{% site_icon "pin" css_class="contact-map__pin" %} Get Directions <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="contact-map__frame">
+      <iframe src="{{ site.map_embed_url }}" title="Location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% page_section "assistance" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="assistance" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="contact-assist">
+  <img class="contact-assist__gopuram contact-assist__gopuram--left" src="{% cms_img site 'gopuram_image' 'images/gopuram.png' %}" alt="">
+  <img class="contact-assist__gopuram contact-assist__gopuram--right" src="{% cms_img site 'gopuram_image' 'images/gopuram.png' %}" alt="">
+  <div class="contact-assist__inner">
+    <h2>We’re Here to Help You</h2>
+    <p>Connect with our team for guidance about Homam, Pooja and Vedic services.</p>
+    <a class="btn btn-gold" href="{% url 'catalog:services' %}">Explore Our Services <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page_seo %}{{ page_seo.title }}{% else %}{% block title %}Homam &amp; Pooja Service | Shastrigal{% endblock %}{% endif %}</title>
+  {% if page_seo and page_seo.description %}<meta name="description" content="{{ page_seo.description }}">{% endif %}
+  <link rel="icon" href="{% if site and site.logo %}{{ site.logo.url }}{% else %}{% static 'images/logo.webp' %}{% endif %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=36">
+  <link rel="stylesheet" href="{% static 'css/animations.css' %}?v=10">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      prefix: "tw-",
+      corePlugins: { preflight: false },
+      plugins: [
+        function ({ addVariant }) {
+          addVariant("open", "&.open");
+        },
+      ],
+      theme: {
+        extend: {
+          colors: {
+            maroon: "#9B0E07",
+            gold: "#C99A45",
+            cream: "#FBF4E8",
+          },
+          fontFamily: {
+            playfair: ["Playfair Display", "serif"],
+            poppins: ["Poppins", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% include "includes/header.html" %}
+  {% if messages %}
+  <div class="flash-wrap">
+    {% for message in messages %}
+    <div class="flash flash-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <main>{% block content %}{% endblock %}</main>
+  {% include "includes/footer.html" %}
+  <script src="{% static 'js/main.js' %}?v=15"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

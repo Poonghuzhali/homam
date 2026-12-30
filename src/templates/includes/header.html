@@ -1,0 +1,30 @@
+{% load static %}
+<header class="tw-sticky tw-top-0 tw-z-[100] tw-bg-[#FBF6EE] tw-shadow-[0_1px_0_rgba(201,154,69,0.18)]">
+  <div class="tw-relative tw-mx-auto tw-flex tw-h-[80px] tw-w-[min(1392px,calc(100%-48px))] tw-items-center tw-gap-4">
+    <a class="tw-flex tw-shrink-0 tw-items-center" href="{% url 'content:home' %}">
+      <img class="tw-h-[76px] tw-w-auto tw-mix-blend-multiply" src="{% if site and site.logo %}{{ site.logo.url }}{% else %}{% static 'images/logo.webp' %}{% endif %}" alt="{{ site.site_name|default:'Homam & Pooja Service' }}">
+    </a>
+    <div class="tw-ml-auto tw-flex tw-items-center tw-gap-1">
+      <button class="tw-border-0 tw-bg-transparent tw-text-[26px] tw-leading-none tw-text-maroon min-[1080px]:tw-hidden" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="tw-hidden tw-items-center tw-gap-0.5 min-[1080px]:tw-flex" data-nav>
+        {% for link in nav_items %}
+        {% if link.url == '/locations/' or link.label|lower == 'locations' %}
+        <a href="{{ link.url }}" data-locations-toggle aria-expanded="false" aria-controls="locations-dropdown" class="tw-whitespace-nowrap tw-rounded-full tw-px-3.5 tw-py-2 tw-font-poppins tw-text-[14px] tw-font-medium tw-text-[#3B2520] hover:tw-text-maroon {% if request.path == link.url %}tw-bg-maroon tw-text-white hover:tw-text-white{% endif %}">{{ link.label }}</a>
+        {% else %}
+        <a href="{{ link.url }}" class="tw-whitespace-nowrap tw-rounded-full tw-px-3.5 tw-py-2 tw-font-poppins tw-text-[14px] tw-font-medium tw-text-[#3B2520] hover:tw-text-maroon {% if request.path == link.url or link.url == '/services/' and request.resolver_match.url_name == 'service_detail' or link.url == '/services/' and request.resolver_match.url_name == 'checkout_page' %}tw-bg-maroon tw-text-white hover:tw-text-white{% endif %}">{{ link.label }}</a>
+        {% endif %}
+        {% endfor %}
+      </nav>
+      <a class="tw-inline-flex tw-items-center tw-gap-1.5 tw-whitespace-nowrap tw-rounded-full tw-px-3 tw-py-2 tw-font-poppins tw-text-[14px] tw-font-medium tw-text-[#3B2520] hover:tw-text-maroon {% if request.resolver_match.url_name == 'cart' %}tw-bg-maroon tw-text-white hover:tw-text-white{% endif %}" href="{% url 'bookings:cart' %}">
+        <svg class="tw-h-[18px] tw-w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 7h15l-1.4 8.2a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.7L5.2 4H3"/>
+          <circle cx="9" cy="20" r="1.4" fill="currentColor" stroke="none"/>
+          <circle cx="18" cy="20" r="1.4" fill="currentColor" stroke="none"/>
+        </svg>
+        Cart
+        {% if cart_count %}<span class="tw-inline-flex tw-h-[18px] tw-min-w-[18px] tw-items-center tw-justify-center tw-rounded-full tw-bg-gold tw-text-[11px] tw-font-bold tw-text-[#3B2520]">{{ cart_count }}</span>{% endif %}
+      </a>
+    </div>
+  </div>
+  {% include "includes/locations_menu.html" %}
+</header>

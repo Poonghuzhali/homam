@@ -1,0 +1,29 @@
+{% load static cms humanize %}
+<section data-theme="{{ block.theme }}" data-spacing="{{ block.spacing }}" class="trust">
+  <div class="container">
+    <div class="trust-eyebrow">Why Choose Us</div>
+    <h2 class="section-title trust-title">{{ site.trust_title }}</h2>
+    <p class="section-sub">{{ site.trust_subtitle }}</p>
+    <div class="gold-ornament-divider" aria-hidden="true">
+      <span class="orn-line"></span>
+      <span class="orn-icon">&#10022;</span>
+      <span class="orn-line"></span>
+    </div>
+    <div class="trust-grid">
+      {% for point in trust_points %}
+      <article class="trust-card">
+        <div class="trust-icon" aria-hidden="true">
+          {% site_icon point.icon %}
+        </div>
+        <h4>{{ point.title }}</h4>
+        <div class="trust-card-divider" aria-hidden="true">
+          <span class="orn-line"></span>
+          <span class="orn-icon">&#10022;</span>
+          <span class="orn-line"></span>
+        </div>
+        <p>{{ point.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

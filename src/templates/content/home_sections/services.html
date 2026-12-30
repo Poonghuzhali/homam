@@ -1,0 +1,78 @@
+{% load static cms humanize %}
+<section data-theme="{{ block.theme }}" data-spacing="{{ block.spacing }}" id="home-services" class="tw-bg-white">
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="svc-cusped-arch" clipPathUnits="objectBoundingBox">
+        <path d="M 0,1 L 0,0.34 C 0,0.29 0.04,0.27 0.09,0.265 C 0.115,0.18 0.185,0.155 0.245,0.165 C 0.285,0.085 0.36,0.06 0.42,0.075 C 0.455,0.035 0.485,0.012 0.5,0 C 0.515,0.012 0.545,0.035 0.58,0.075 C 0.64,0.06 0.715,0.085 0.755,0.165 C 0.815,0.155 0.885,0.18 0.91,0.265 C 0.96,0.27 1,0.29 1,0.34 L 1,1 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <div class="tw-mx-auto tw-w-[min(1340px,calc(100%-48px))]">
+    <h2 class="svc-section-heading">
+      <span class="svc-title-rule"></span>
+      <span>{{ site.services_title }}</span>
+      <span class="svc-title-rule"></span>
+    </h2>
+    <p class="svc-section-sub">{{ site.services_subtitle }}</p>
+
+    <div class="svc-cards-grid">
+      {% for cat in featured_categories %}
+      <article class="svc-ornate-card">
+        <div class="svc-card-shell">
+          <svg class="svc-card-bg" viewBox="0 0 300 410" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 1.5,140 L 298.5,140 L 298.5,386 C 284,386 274,395 274,408.5 L 26,408.5 C 26,395 16,386 1.5,386 Z"
+                  fill="#FFF2D9" stroke="#E5B95C" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+
+          <div class="svc-photo-box">
+            {% if cat.image %}<img src="{{ cat.image.url }}" alt="{{ cat.tile_title|default:cat.name }}">{% endif %}
+            <svg class="svc-photo-curve" viewBox="0 0 300 62" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 0,62 L 0,48 Q 150,-8 300,48 L 300,62 Z" fill="#FFF2D9"/>
+            </svg>
+            <svg class="svc-arch-stroke" viewBox="0 0 300 205" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 1.5,205 L 1.5,69.7 C 1.5,59.5 12,55.3 27,54.3 C 34.5,36.9 55.5,31.8 73.5,33.8 C 85.5,17.4 108,12.3 126,15.4 C 136.5,7.2 145.5,2.5 150,1.5 C 154.5,2.5 163.5,7.2 174,15.4 C 192,12.3 214.5,17.4 226.5,33.8 C 244.5,31.8 265.5,36.9 273,54.3 C 288,55.3 298.5,59.5 298.5,69.7 L 298.5,205" fill="none" stroke="#E5B95C" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="svc-badge-circle" aria-hidden="true">
+            {% if cat.slug == 'homam' %}
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff">
+                <path d="M12 2.2c.6 3-1.4 4.8-1.4 7.1 0 1 .6 1.8 1.5 2.1-.1-1.2.4-2.3 1.4-3.1 2.2 1.8 3.8 4.4 3.8 7.2 0 3.3-2.5 6.3-5.8 6.3s-5.8-2.6-5.8-6c0-2.8 1.5-5.3 3.6-7.6 1.2-1.3 2.3-3.1 2.7-6zm.2 11.4c-.9 1.2-2.2 2.1-2.2 3.8 0 1.4 1 2.5 2.3 2.5s2.3-1.1 2.3-2.5c0-1.6-1.1-2.7-2.4-3.8z"/>
+              </svg>
+            {% elif cat.slug == 'poojas' %}
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff">
+                <circle cx="12" cy="5.8" r="2.2"/>
+                <path d="M12 9.2c-2.2 0-4 1.6-4.2 3.7l-2.6 1.9c-.8.6-.5 1.9.5 2h2.4l-1.5 2.1c-.5.7 0 1.7.9 1.7h9c.9 0 1.4-1 .9-1.7l-1.5-2.1h2.4c1-.1 1.3-1.4.5-2l-2.6-1.9c-.2-2.1-2-3.7-4.2-3.7z"/>
+              </svg>
+            {% elif cat.slug == 'ceremonies' %}
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff">
+                <path d="M11 2h2v2h1v2h1.5v2.5H17v2h1.5V21H14v-4.5a2 2 0 0 0-4 0V21H5.5V10.5H7v-2h1.5V6H10V4h1V2zm-2 9.5v2h1.5v-2H9zm4.5 0v2H15v-2h-1.5z"/>
+              </svg>
+            {% else %}
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff">
+                <path d="M10.5 3l1.6 4.9L17 9.5l-4.9 1.6-1.6 4.9-1.6-4.9L4 9.5l4.9-1.6L10.5 3zm7 11l.9 2.6L21 17.5l-2.6.9-.9 2.6-.9-2.6L14 17.5l2.6-.9.9-2.6z"/>
+              </svg>
+            {% endif %}
+          </div>
+
+          <div class="svc-ornate-body">
+            <h3>{{ cat.tile_title|default:cat.name }}</h3>
+            <p>{{ cat.description }}</p>
+          </div>
+        </div>
+
+        <a class="svc-ornate-cta" href="{{ cat.tile_link|default:cat.get_absolute_url }}">
+          {% if cat.tile_button %}{{ cat.tile_button }}
+          {% elif cat.slug == 'homam' %}Explore Homam
+          {% elif cat.slug == 'poojas' %}Explore Poojas
+          {% elif cat.slug == 'ceremonies' %}Explore Services
+          {% elif cat.slug == 'pariharam' %}Explore Parihara Poojas
+          {% else %}Learn More{% endif %}
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

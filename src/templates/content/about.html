@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% load static cms %}
+{% block title %}About Us | {{ site.about_title }}{% endblock %}
+{% block content %}
+{% page_section "banner" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="banner" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="about-hero">
+  <div class="about-hero__copy">
+    <div class="about-eyebrow-row">
+      <span class="about-eyebrow-line" aria-hidden="true"></span>
+      <span class="about-eyebrow-diamond" aria-hidden="true"></span>
+      <span class="about-eyebrow-pill">{{ site.about_eyebrow }}</span>
+      <span class="about-eyebrow-diamond" aria-hidden="true"></span>
+      <span class="about-eyebrow-line" aria-hidden="true"></span>
+    </div>
+    <h1 class="about-hero__title">S.N. Homam &amp;<br>Pooja Services</h1>
+    <div class="about-hero__divider" aria-hidden="true">
+      <span class="about-hero__rule"></span>
+      <span class="about-eyebrow-diamond"></span>
+      <svg viewBox="0 0 28 24" width="18" height="16" fill="#C99A45">
+        <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+        <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+        <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+      </svg>
+      <span class="about-eyebrow-diamond"></span>
+      <span class="about-hero__rule"></span>
+    </div>
+    <p class="about-hero__sub">{{ site.about_subtitle }}</p>
+  </div>
+</section>
+{% endif %}
+
+<div class="about-wrap">
+  <section class="who-band">
+    <div class="who-card">
+      <div class="who-card__left">
+        <span class="who-card__lotus" aria-hidden="true">
+          <svg viewBox="0 0 28 24" width="32" height="28" fill="#ffffff">
+            <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+            <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+            <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+          </svg>
+        </span>
+        <h2>{{ site.who_we_are_title }}</h2>
+        <div class="who-card__divider" aria-hidden="true">
+          <span class="who-rule"></span>
+          <span class="who-diamond"></span>
+          <span class="who-rule"></span>
+        </div>
+      </div>
+      <div class="who-card__sep" aria-hidden="true"></div>
+      <div class="who-card__right">
+        <p>{{ site.who_we_are_text }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-purpose">
+    <div class="about-purpose__media">
+      <img src="{% cms_img site 'purpose_image' 'images/purpose.png' %}" alt="{{ site.purpose_title }}">
+    </div>
+    <div class="about-purpose__copy">
+      <div class="about-lotus-divider" aria-hidden="true">
+        <span class="about-lotus-rule"></span>
+        <svg viewBox="0 0 28 24" width="18" height="16" fill="#E8B14A">
+          <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+          <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+          <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+        </svg>
+        <span class="about-lotus-rule"></span>
+      </div>
+      <h2>{{ site.purpose_title }}</h2>
+      <p>{{ site.purpose_text }}</p>
+      <ul class="about-purpose__list">
+        {% for point in site.purpose_point_list %}
+        <li>
+          <span class="about-purpose__icon" aria-hidden="true">
+            {% if forloop.counter == 1 %}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="#8C0C06"><path d="M11 2h2v2h1v2h1.5v2.5H17v2h1.5V21H14v-4.5a2 2 0 0 0-4 0V21H5.5V10.5H7v-2h1.5V6H10V4h1V2zm-2 9.5v2h1.5v-2H9zm4.5 0v2H15v-2h-1.5z"/></svg>
+            {% elif forloop.counter == 2 %}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="#8C0C06"><path d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm-1 2.1v2.2c0 .6-.4 1-1 1H8.5c-.4 0-.7.2-.9.5l-.6 1.1c-.1.2-.3.3-.6.3H5.1a7.5 7.5 0 0 1 5.9-5.1zm-6.4 7.4h2.1c.6 0 1.2.4 1.4 1l.4 1.2c.2.5.7.8 1.2.8h.3v2.5c0 .6-.4 1.1-1 1.3a7.5 7.5 0 0 1-4.4-6.8zm9 7.3a2 2 0 0 1-.6-1.4v-1.2c0-.7.5-1.3 1.2-1.4l1.1-.2c.4-.1.8-.4.9-.8l.5-1.4c.1-.3.4-.5.8-.5h1.5a7.5 7.5 0 0 1-5.4 6.9zm5.8-8.8h-2.1c-.5 0-1-.3-1.2-.8l-.6-1.2a1.3 1.3 0 0 0-1.2-.7h-.9V4.6a7.5 7.5 0 0 1 6 5.9z"/></svg>
+            {% else %}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="#8C0C06"><path d="M10.5 3l1.6 4.9L17 9.5l-4.9 1.6-1.6 4.9-1.6-4.9L4 9.5l4.9-1.6L10.5 3zm7 11l.9 2.6L21 17.5l-2.6.9-.9 2.6-.9-2.6L14 17.5l2.6-.9.9-2.6z"/></svg>
+            {% endif %}
+          </span>
+          <span>{{ point }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="about-principles">
+    <div class="about-lotus-divider center" aria-hidden="true">
+      <span class="about-lotus-rule"></span>
+      <svg viewBox="0 0 28 24" width="18" height="16" fill="#E8B14A">
+        <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+        <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+        <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+      </svg>
+      <span class="about-lotus-rule"></span>
+    </div>
+    <h2>{{ site.about_principles_title }}</h2>
+    <p class="about-principles__sub">{{ site.about_principles_intro }}</p>
+    <div class="about-principle-grid">
+      {% for p in principles %}
+      <figure class="about-principle-card">
+        <div class="about-principle-card__img">
+          {% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.title }}">{% endif %}
+        </div>
+        <figcaption>{{ p.title }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="about-commit">
+    <div class="about-commit__copy">
+      <div class="about-lotus-divider" aria-hidden="true">
+        <span class="about-lotus-rule"></span>
+        <svg viewBox="0 0 28 24" width="18" height="16" fill="#E8B14A">
+          <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+          <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+          <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+        </svg>
+        <span class="about-lotus-rule"></span>
+      </div>
+      <h2>{{ site.commitment_title }}</h2>
+      <p>{{ site.commitment_text }}</p>
+      <ul class="about-commit__list">
+        {% for h in highlights %}
+        <li>
+          <span class="about-commit__check" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.2l3.1 3.1L13 4.5"/></svg>
+          </span>
+          <span>{{ h.title }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="about-commit__media">
+      <img src="{% cms_img site 'commitment_image' 'images/ab4.png' %}" alt="{{ site.commitment_title }}">
+    </div>
+  </section>
+</div>
+
+{% page_section "cta" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="cta" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="about-cta-wrap">
+  <div class="about-cta">
+    <div class="about-cta__top-orn" aria-hidden="true">
+      <span class="about-cta__line"></span>
+      <svg viewBox="0 0 28 24" width="22" height="18" fill="#FBC158">
+        <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+        <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+        <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+      </svg>
+      <span class="about-cta__line"></span>
+    </div>
+    <h2><span class="about-cta__dot" aria-hidden="true"></span> {{ site.about_cta_title }} <span class="about-cta__dot" aria-hidden="true"></span></h2>
+    <p>{{ site.about_cta_text }}</p>
+    <div class="about-cta__btn-row">
+      <span class="about-cta__btn-line" aria-hidden="true"></span>
+      <a class="btn about-cta__btn" href="{% url 'content:contact' %}">Get Solution <span aria-hidden="true">&rarr;</span></a>
+      <span class="about-cta__btn-line" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

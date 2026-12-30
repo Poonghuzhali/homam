@@ -1,0 +1,14 @@
+.env
+*.pyc
+__pycache__/
+*.sqlite3
+src/media/
+visual-check/
+Homam/
+staticfiles/
+*.log
+.venv/
+venv/
+db.sqlite3
+.DS_Store
+Thumbs.db

@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Ritual Checkout | Homam &amp; Pooja{% endblock %}
+{% block content %}
+<section class="checkout-page container">
+  <h1 style="font-size:36px;margin-bottom:6px;">{{ site.checkout_title }}</h1>
+  <p style="color:var(--text-muted);margin-bottom:24px;">{{ site.checkout_intro }}</p>
+  <form class="check-layout" id="checkout-form" method="post" action="{% url 'bookings:checkout' %}">
+    {% csrf_token %}
+  <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id" value="">
+  <input type="hidden" name="razorpay_order_id" id="razorpay_order_id" value="">
+  <input type="hidden" name="razorpay_signature" id="razorpay_signature" value="">
+    <div>
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="panel-h">👤 Sankalpam Details</div>
+        <p style="padding:8px 18px 0;font-size:13px;color:var(--text-muted);">Chanted by our Shastrigals during the Homam</p>
+        <div class="sankalpam">
+          <div><label class="filter-label">Full Name</label><input class="field-input" name="full_name" id="full_name" required placeholder="Karthik Subramanian"></div>
+          <div><label class="filter-label">Phone / WhatsApp</label><input class="field-input" name="phone" id="phone" required placeholder="+91 98401 23456"></div>
+          <div><label class="filter-label">Email Address</label><input class="field-input" type="email" name="email" id="email" required placeholder="karthik.s@chennaimail.in"></div>
+          <div><label class="filter-label">Preferred Ritual Date</label><input class="field-input" type="date" name="ritual_date" id="ritual_date" min="{{ min_ritual_date }}" title="From tomorrow onward"><span class="filter-hint">From tomorrow onward — today cannot be selected.</span></div>
+          <div class="full"><label class="filter-label">Prasadam Delivery Address</label><input class="field-input" name="prasadam_address" placeholder="42, East Mada Street, Mylapore, Chennai"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-h">🔒 Razorpay Payment
+          {% if razorpay_enabled %}<span class="selected-pill" style="margin-left:8px;background:#1a5fb4;">Test mode</span>{% endif %}
+          <span class="selected-pill" style="margin-left:auto;">Secured</span>
+        </div>
+        <div class="razor-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <strong>Razorpay Checkout</strong><br>
+              <small>UPI, Cards (Debit / Credit), Net Banking &amp; Wallets &mdash; <strong>No Cash on Delivery</strong></small>
+            </div>
+            <span class="selected-pill">Online Only</span>
+          </div>
+          <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;font-size:12px;">
+            <span style="padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #e7d19f;color:#5b4238;font-weight:600;">&#128179; Cards</span>
+            <span style="padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #e7d19f;color:#5b4238;font-weight:600;">&#9889; UPI</span>
+            <span style="padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #e7d19f;color:#5b4238;font-weight:600;">&#127974; Net Banking</span>
+            <span style="padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #e7d19f;color:#5b4238;font-weight:600;">&#128091; Wallets</span>
+            <span style="padding:4px 10px;border-radius:999px;background:#fdecec;border:1px solid #efc2c2;color:#960e07;font-weight:600;text-decoration:line-through;">Cash on Delivery</span>
+          </div>
+          <div style="margin-top:14px;padding:12px 14px;border-radius:12px;background:#fff8eb;border:1px solid #e7d19f;font-size:12.5px;color:#4a3d37;">
+            <div style="font-weight:700;color:#960e07;margin-bottom:6px;">Demo Card Details (Razorpay Test Mode &mdash; Payment Success)</div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;">
+              <span>Card Number: <strong id="demo-card-num" style="letter-spacing:0.6px;">4100 2800 0000 1007</strong>
+                <button type="button" id="copy-demo-card" style="margin-left:6px;padding:2px 8px;border-radius:999px;border:1px solid #c99a45;background:#fff;color:#8f0c06;font-size:11px;font-weight:600;cursor:pointer;">Copy</button>
+              </span>
+              <span>Network: <strong>Visa (Domestic)</strong></span>
+              <span>Expiry: <strong>12/28</strong> (any future date)</span>
+              <span>CVV: <strong>123</strong> (any 3 digits)</span>
+              <span>OTP: <strong>Any 4&ndash;10 digits</strong> on mock bank page</span>
+            </div>
+            <div style="margin-top:6px;font-size:11.5px;color:#6c5c54;">
+              <a href="https://razorpay.com/docs/payments/payments/test-card-details/" target="_blank" rel="noopener noreferrer" style="color:#960e07;text-decoration:underline;">Official Razorpay test cards</a>
+            </div>
+          </div>
+          {% if razorpay_enabled %}
+          <p style="margin-top:10px;font-size:13px;color:var(--text-soft);">Click pay below to open Razorpay (Test Mode). All online payment methods except Cash on Delivery are enabled. Your booking is confirmed and a confirmation email is sent only after successful payment.</p>
+          {% else %}
+          <p style="margin-top:10px;font-size:12.5px;color:#a33;"><strong>Action needed:</strong> Razorpay Test Mode is not active yet because <code>RAZORPAY_KEY_ID</code> must start with <code>rzp_test_</code> and <code>RAZORPAY_KEY_SECRET</code> must be set in <code>.env</code>.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <aside class="panel">
+      <div class="panel-h">Order Summary <span class="selected-pill" style="margin-left:auto;">{{ count }} Rituals</span></div>
+      <div class="summary">
+        {% for item in items %}
+        <div style="display:flex;gap:10px;margin-bottom:12px;align-items:center;">
+          {% if item.service.image %}
+          <img src="{{ item.service.image.url }}" alt="" style="width:54px;height:54px;object-fit:cover;border-radius:8px;">
+          {% endif %}
+          <div>
+            <strong>{{ item.service.name }}</strong>
+            <div style="font-size:12px;color:var(--text-muted);">{{ item.pandit_label }} · Live Sankalpam</div>
+            <div class="price">₹{{ item.price|floatformat:0 }}</div>
+          </div>
+        </div>
+        {% endfor %}
+        <div class="summary-row"><span>Subtotal</span><span>₹{{ subtotal|floatformat:0 }}</span></div>
+        <div class="summary-row"><span>Shipment</span><span style="color:#1c5c45;">Free Shipping</span></div>
+        <div class="summary-total"><span>Total Payable</span><span>₹{{ total|floatformat:0 }}</span></div>
+        {% if razorpay_enabled %}
+        <button class="btn btn-maroon" style="width:100%;" type="button" id="razorpay-pay-btn">⌂ Pay ₹{{ total|floatformat:0 }} with Razorpay</button>
+        {% else %}
+        <p>Payment is unavailable until Razorpay Test Mode is configured.</p>
+        {% endif %}
+        <div class="pay-note">Conducted by Vedic Shastrigals trained in traditional Pathashalas. Instant confirmation &amp; Prasadam tracking included.</div>
+      </div>
+    </aside>
+  </form>
+</section>
+{% if razorpay_enabled %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+(function () {
+  var form = document.getElementById("checkout-form");
+  var payBtn = document.getElementById("razorpay-pay-btn");
+  var createOrderUrl = "{% url 'bookings:create_payment_order' %}";
+  var paymentEventUrl = "{% url 'bookings:payment_event' %}";
+  function reportPaymentEvent(status) {
+    var body = new FormData();
+    body.append("status", status);
+    fetch(paymentEventUrl, {method: "POST", credentials: "same-origin",
+      headers: {"X-CSRFToken": form.querySelector("[name=csrfmiddlewaretoken]").value}, body: body});
+  }
+  if (!form || !payBtn || typeof Razorpay === "undefined") return;
+
+  payBtn.addEventListener("click", function () {
+    if (!form.reportValidity()) return;
+
+    var dateEl = document.getElementById("ritual_date");
+    if (dateEl && dateEl.value) {
+      if (dateEl.value < "{{ min_ritual_date }}") {
+        alert("Preferred ritual date must be from tomorrow onward (today is not allowed).");
+        dateEl.focus();
+        return;
+      }
+    }
+
+    var phone = (document.getElementById("phone").value || "").replace(/\D/g, "");
+    if (phone.length > 10) phone = phone.slice(-10);
+
+    payBtn.disabled = true;
+    payBtn.textContent = "Preparing secure payment…";
+    fetch(createOrderUrl, {
+      method: "POST",
+      headers: {"X-CSRFToken": form.querySelector("[name=csrfmiddlewaretoken]").value},
+      body: new FormData(form),
+      credentials: "same-origin"
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (!response.ok) throw new Error(data.error || "Could not create a payment order.");
+        return data;
+      });
+    }).then(function (created) {
+      var options = {
+        key: created.key,
+        order_id: created.order_id,
+        amount: created.amount,
+        currency: created.currency,
+        name: "Homam & Pooja Service",
+        description: "Ritual booking",
+        image: "{% static 'images/logo.webp' %}",
+        handler: function (response) {
+          document.getElementById("razorpay_payment_id").value = response.razorpay_payment_id || "";
+          document.getElementById("razorpay_order_id").value = response.razorpay_order_id || "";
+          document.getElementById("razorpay_signature").value = response.razorpay_signature || "";
+          form.submit();
+        },
+        prefill: {
+          name: document.getElementById("full_name").value,
+          email: document.getElementById("email").value,
+          contact: phone
+        },
+        theme: { color: "#9B0E07" },
+        method: {
+          card: true,
+          upi: true,
+          netbanking: true,
+          wallet: true,
+          paylater: false
+        },
+        modal: { ondismiss: function () {
+          reportPaymentEvent("cancelled");
+          payBtn.disabled = false;
+          payBtn.textContent = "Pay with Razorpay";
+        }}
+      };
+      var rzp = new Razorpay(options);
+      rzp.on("payment.failed", function (response) {
+        reportPaymentEvent("failed");
+        payBtn.disabled = false;
+        payBtn.textContent = "Pay with Razorpay";
+        alert(response.error && response.error.description || "Payment failed.");
+      });
+      rzp.open();
+    }).catch(function (error) {
+      payBtn.disabled = false;
+      payBtn.textContent = "Pay with Razorpay";
+      alert(error.message);
+    });
+
+  });
+})();
+</script>
+{% endif %}
+<script>
+(function () {
+  var btn = document.getElementById("copy-demo-card");
+  var num = document.getElementById("demo-card-num");
+  if (!btn || !num) return;
+  btn.addEventListener("click", function () {
+    var clean = num.textContent.replace(/\s+/g, "");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(clean).then(function () {
+        btn.textContent = "Copied!";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+      });
+    }
+  });
+})();
+</script>
+{% endblock %}

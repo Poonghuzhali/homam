@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Your Cart | Homam &amp; Pooja{% endblock %}
+{% block content %}
+<section class="cart-page container">
+  <div class="page-heading"><h1>{{ site.cart_title }}</h1></div>
+  <div class="crumbs">🏠 Home / Cart</div>
+  <div class="cart-layout">
+    <div class="panel">
+      <div class="panel-h">🛒 Cart Items</div>
+      <form id="cart-update-form" method="post" action="{% url 'bookings:update_cart' %}">{% csrf_token %}</form>
+      {% for item in items %}
+      <article class="cart-item">
+        <img src="{{ item.service.image.url }}" alt="{{ item.service.name }}">
+        <div>
+          <h3>{{ item.service.name }}</h3>
+          <p>{{ item.service.short_description }}</p>
+          <div class="loc">📍 {{ item.location }}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="price">₹{{ item.price|floatformat:0 }}</div>
+          <label class="cart-quantity">Quantity <input form="cart-update-form" type="number" name="qty_{{ item.key }}" value="{{ item.qty }}" min="1" max="20" aria-label="Quantity for {{ item.service.name }}"></label>
+          <form method="post" action="{% url 'bookings:remove_from_cart' item.key %}">{% csrf_token %}<button class="remove" type="submit">🗑 Remove</button></form>
+        </div>
+      </article>
+      {% empty %}
+      <p style="padding:24px;">Your cart is empty. Explore our services to begin your ritual booking.</p>
+      {% endfor %}
+      <div class="cart-actions">
+        <button class="btn btn-outline" form="cart-update-form" type="submit">↻ Update Cart</button>
+        <a class="btn btn-outline" href="{% url 'catalog:services' %}">‹ Continue Shopping</a>
+      </div>
+    </div>
+    <aside class="panel">
+      <div class="panel-h">☘ Order Summary</div>
+      <div class="summary">
+        <div class="summary-row"><span>Subtotal ({{ count }} Services)</span><span>₹{{ subtotal|floatformat:0 }}</span></div>
+        <div class="summary-row"><span>Additional Charges</span><span>₹0</span></div>
+        <div class="summary-total"><span>Total Amount</span><span>₹{{ total|floatformat:0 }}</span></div>
+        {% if items %}
+        <a class="btn btn-maroon" style="width:100%;" href="{% url 'bookings:checkout_page' %}">⌂ Proceed to Checkout →</a>
+        {% endif %}
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

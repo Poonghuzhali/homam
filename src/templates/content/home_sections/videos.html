@@ -1,0 +1,30 @@
+{% load static cms humanize %}
+<section data-theme="{{ block.theme }}" data-spacing="{{ block.spacing }}" class="videos">
+  <div class="container">
+    <h2 class="section-title">{{ site.videos_title }}</h2>
+    <p class="section-sub">{{ site.videos_subtitle }}</p>
+    <div class="video-grid">
+      {% for video in videos %}
+      <article class="video-card">
+        <div class="video-thumb">
+          {% if video.thumbnail %}<img src="{{ video.thumbnail.url }}" alt="{{ video.title }}">{% endif %}
+          <div class="play" aria-hidden="true">
+            <span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            </span>
+          </div>
+        </div>
+        <div class="video-meta">
+          <div class="video-title">{{ video.title }} &middot; {{ video.duration }}</div>
+          <div class="video-divider" aria-hidden="true">
+            <span class="orn-line"></span>
+            <span class="orn-icon">&#10022;</span>
+            <span class="orn-line"></span>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="videos-cta"><a class="btn btn-gold" href="{% if site.youtube and site.youtube != '#' %}{{ site.youtube }}{% else %}{% url 'content:gallery' %}{% endif %}">{{ site.videos_button }} <span aria-hidden="true">&rarr;</span></a></div>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static cms %}
+{% block title %}{{ mantra.name }} | Homam &amp; Pooja{% endblock %}
+{% block content %}
+{% page_section "banner" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="banner" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="mantras-hero" style="background-image:url('{% static 'images/hero-mantras-exact.png' %}')">
+  <div class="mantras-hero__inner">
+    <h1>{{ mantra.name }}</h1>
+    <div class="mantras-hero__om-row" aria-hidden="true">
+      <span class="mantras-hero__line"></span>
+      <span class="mantras-hero__om">ॐ</span>
+      <span class="mantras-hero__line"></span>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% page_section "detail" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="detail" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="m-detail-section">
+  <div class="m-detail-container">
+    <div class="m-about-card">
+      <div class="m-about-card__copy">
+        <div class="m-about-card__om-row" aria-hidden="true">
+          <span class="m-card__rule"></span>
+          <span class="m-card__om">ॐ</span>
+          <span class="m-card__rule"></span>
+        </div>
+        <h2>{{ mantra.about_title|default:"About this Mantra" }}</h2>
+        <p>{{ mantra.about_text|default:mantra.short_description }}</p>
+      </div>
+      <div class="m-about-card__media">
+        <img src="{{ mantra.image.url }}" alt="{{ mantra.name }}">
+      </div>
+    </div>
+
+    <div class="m-text-card">
+      <h2 class="m-text-card__heading">
+        <span class="m-heading-rule" aria-hidden="true"></span>
+        <span>{{ mantra.name }}</span>
+        <span class="m-heading-rule" aria-hidden="true"></span>
+      </h2>
+
+      <div class="m-tabs" data-tabs>
+        <button class="tab m-tab is-on" type="button" data-tab="en">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 6.5C10.5 5 8.5 4.5 5 4.5v13c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2v-13c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5v13"/>
+          </svg>
+          <span>English</span>
+        </button>
+        <button class="tab m-tab" type="button" data-tab="ta">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 9h6M9 12.5h6M9 16h4"/>
+          </svg>
+          <span>Tamil</span>
+        </button>
+        <button class="tab m-tab" type="button" data-tab="hi">
+          <span class="m-tab-om" aria-hidden="true">ॐ</span>
+          <span>Hindi</span>
+        </button>
+      </div>
+
+      <div class="m-text-panel">
+        <div class="mantra-text m-mantra-text is-on" data-lang="en">{{ mantra.text_english|linebreaksbr }}</div>
+        <div class="mantra-text m-mantra-text" data-lang="ta">{{ mantra.text_tamil|linebreaksbr }}</div>
+        <div class="mantra-text m-mantra-text" data-lang="hi">{{ mantra.text_hindi|linebreaksbr }}</div>
+      </div>
+
+      <div class="m-text-card__om-row" aria-hidden="true">
+        <span class="m-heading-rule"></span>
+        <span class="m-card__om">ॐ</span>
+        <span class="m-heading-rule"></span>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

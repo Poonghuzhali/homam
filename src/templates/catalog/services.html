@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static cms %}
+{% block title %}Explore Our Services | Homam &amp; Pooja{% endblock %}
+{% block content %}
+{% page_section "banner" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="banner" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="page-hero" style="background-image:url('{% cms_img site 'banner_services' 'images/hero-services.jpg' %}')">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="{% url 'content:home' %}">Home</a> › <span>Services</span></div>
+    <h1>{{ site.services_page_title }}</h1>
+    <div class="om-row">ॐ</div>
+    <p>{{ site.services_page_intro }}</p>
+  </div>
+</section>
+{% endif %}
+
+{% page_section "listings" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="listings" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="listing">
+  <div class="container-wide listing-layout">
+    <aside class="filter-card">
+      <div class="filter-head">▾ Filter Services</div>
+      <form class="filter-body" method="get">
+        <div class="search-box">
+          <input type="search" name="q" value="{{ request.GET.q }}" placeholder="Search Services...">
+          <button type="submit">🔍</button>
+        </div>
+        <div class="filter-label">Service Mode</div>
+        <div class="mode-toggle">
+          <a class="{% if request.GET.mode == 'online' %}is-on{% endif %}" href="?mode=online">🖥 Online</a>
+          <a class="{% if request.GET.mode == 'offline' %}is-on{% endif %}" href="?mode=offline">🕉 Offline</a>
+        </div>
+        <div class="filter-label">Service Categories</div>
+        {% for cat in categories %}
+        <label class="check">
+          <input type="checkbox" name="category" value="{{ cat.slug }}" {% if cat.slug in selected_categories %}checked{% endif %} onchange="this.form.submit()">
+          {{ cat.name }}
+        </label>
+        {% endfor %}
+        <div class="filter-label">Price Range</div>
+        <input class="range" type="range" min="0" max="30000" step="500" name="max" value="{{ request.GET.max|default:30000 }}">
+        <div class="range-vals"><span>₹0</span><span>₹{{ request.GET.max|default:"30,000" }}</span></div>
+        <a class="btn btn-maroon clear-btn" href="{% url 'catalog:services' %}">↻ Clear All Filters</a>
+      </form>
+    </aside>
+    <div>
+      <div class="listing-top">
+        <h2>All Services <span>({{ total_count }} Products)</span></h2>
+        <form class="sort" method="get">
+          {% if request.GET.q %}<input type="hidden" name="q" value="{{ request.GET.q }}">{% endif %}
+          {% if request.GET.mode %}<input type="hidden" name="mode" value="{{ request.GET.mode }}">{% endif %}
+          {% for cat in selected_categories %}<input type="hidden" name="category" value="{{ cat }}">{% endfor %}
+          {% if request.GET.max %}<input type="hidden" name="max" value="{{ request.GET.max }}">{% endif %}
+          <span>Sort By:</span>
+          <select name="sort" onchange="this.form.submit()">
+            <option value="default">Default Sorting</option>
+            <option value="price_low" {% if request.GET.sort == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+            <option value="price_high" {% if request.GET.sort == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+            <option value="name" {% if request.GET.sort == 'name' %}selected{% endif %}>Name</option>
+          </select>
+        </form>
+      </div>
+      <div class="product-grid">
+        {% for service in services %}
+        <article class="product-card">
+          <a href="{{ service.get_absolute_url }}"><img src="{{ service.image.url }}" alt="{{ service.name }}"></a>
+          <h3>{{ service.name }}</h3>
+          <div class="price">{{ service.price_display }}</div>
+          <form method="post" action="{% url 'bookings:add_to_cart' service.slug %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><button class="btn btn-maroon btn-sm" type="submit">Add to Cart</button></form>
+        </article>
+        {% empty %}
+        <p>No services match your filters.</p>
+        {% endfor %}
+      </div>
+      {% if page_obj.paginator.num_pages > 1 %}
+      <div class="pager">
+        {% for n in page_obj.paginator.page_range %}
+          {% if n == page_obj.number %}
+          <span class="is-current">{{ n }}</span>
+          {% else %}
+          <a href="?{{ request.GET.urlencode }}&amp;page={{ n }}">{{ n }}</a>
+          {% endif %}
+        {% endfor %}
+        {% if page_obj.has_next %}<a href="?{{ request.GET.urlencode }}&amp;page={{ page_obj.next_page_number }}">→</a>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

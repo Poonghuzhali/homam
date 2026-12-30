@@ -1,0 +1,539 @@
+/* =========================================================
+   Shastrigal — Site-Wide Animations & Micro-Interactions
+   Covers all pages: Home, Services, Online Pooja, Detail,
+   Events, Mantras, Gallery, About, Ceremonies, Kumbhabhishekam,
+   Locations, Contact, Cart & Checkout.
+   ========================================================= */
+
+/* Smooth top scroll progress bar (populated via JS) */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 200;
+  pointer-events: none;
+  background: linear-gradient(90deg, #9b0e07, #e8b14a, #fbc158);
+  transition: width 0.08s linear;
+}
+
+/* Sticky header elevated shadow on scroll */
+header.is-scrolled {
+  box-shadow: 0 6px 24px rgba(59, 37, 32, 0.1) !important;
+  transition: box-shadow 0.25s ease;
+}
+
+/* Keyframes */
+@keyframes heroKenBurnsOut {
+  from { transform: scale(1.09); }
+  to   { transform: scale(1); }
+}
+
+@keyframes heroTextRise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes diyaWarmGlow {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(251, 193, 88, 0.22)); transform: translateY(0); }
+  50%      { filter: drop-shadow(0 0 18px rgba(251, 193, 88, 0.45)); transform: translateY(-2px); }
+}
+
+@keyframes softFloat {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50%      { transform: translate(-50%, -50%) translateY(-8px); }
+}
+
+@keyframes btnShine {
+  0%   { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+@keyframes mantraTabFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes iconGentlePulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.1); }
+  100% { transform: scale(1.06); }
+}
+
+@keyframes cartWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-10deg); }
+  60%      { transform: rotate(8deg); }
+}
+
+/* =========================================================
+   1. HERO & PAGE HERO ENTRANCES
+   ========================================================= */
+.hero.hero-visible .hero-slide.is-active .hero-mantra {
+  animation: heroTextRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+.hero.hero-visible .hero-slide.is-active h1 {
+  animation: heroTextRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+.hero.hero-visible .hero-slide.is-active p {
+  animation: heroTextRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+.hero.hero-visible .hero-slide.is-active .btn {
+  animation: heroTextRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+}
+
+.hero-arrow {
+  transition: background 0.25s ease, transform 0.25s ease !important;
+}
+.hero-arrow:hover {
+  background: rgba(155, 14, 7, 0.75) !important;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.hero-dots button {
+  transition: transform 0.25s ease, background 0.25s ease, width 0.25s ease;
+}
+.hero-dots button.is-active {
+  width: 22px;
+  border-radius: 999px;
+}
+
+/* Subpage heroes */
+.page-hero .breadcrumb,
+.contact-hero__eyebrow {
+  animation: heroTextRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+.page-hero h1,
+.contact-hero__title {
+  animation: heroTextRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+.page-hero p,
+.contact-hero__sub {
+  animation: heroTextRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+/* Ambient Om & Diyas */
+.contact-hero__om {
+  animation: softFloat 7s ease-in-out infinite;
+}
+.footer-diya,
+.split-left img.diya {
+  animation: diyaWarmGlow 3.8s ease-in-out infinite;
+}
+
+/* =========================================================
+   2. IMAGE HOVER ZOOM-OUT (Start zoomed in -> zoom out on hover)
+   ========================================================= */
+/* Ensure image links / boxes clip smoothly */
+.product-card > a,
+.pooja-card > a,
+.mantra-card > a,
+.detail-image,
+.event-card,
+.about-goddess,
+.collage,
+.principle,
+.commit,
+.ceremony-hero-grid,
+.ceremony-block,
+.kumbha-intro,
+.type-card,
+.prana,
+.process-grid figure,
+.loc-card,
+.traditions-photo-wrap,
+.svc-photo-box,
+.approach-hero,
+.video-thumb,
+.video-card {
+  overflow: hidden;
+}
+
+.product-card > a,
+.pooja-card > a {
+  display: block;
+}
+
+.zoom-out-frame {
+  overflow: hidden;
+  border-radius: 12px;
+}
+.zoom-out-frame > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Default zoomed-in resting state -> smoothly zooms OUT to 1.0 on hover */
+.traditions-photo-wrap img,
+.svc-photo-box img,
+.approach-hero img,
+.video-thumb img,
+.video-card > img,
+.product-card img,
+.pooja-card img,
+.detail-image img,
+.event-card img,
+.mantra-card img,
+.about-goddess img,
+.collage img,
+.principle img,
+.about-principle-card__img img,
+.about-commit__media img,
+.gal-photo-frame img,
+.ev-card__media img,
+.m-card__media img,
+.m-about-card__media img,
+.cer-hero__media img,
+.cer-group__media img,
+.cer-special__media img,
+.kumbha-hero__media img,
+.kumbha-type-card__media img,
+.kumbha-prana__media img,
+.kumbha-step__media img,
+.commit img,
+.ceremony-hero-grid img,
+.ceremony-block img,
+.kumbha-intro img,
+.type-card img,
+.prana img,
+.process-grid figure img,
+.loc-card img {
+  transform: scale(1.09);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  will-change: transform;
+}
+
+.traditions-media:hover .traditions-photo-wrap img,
+.svc-ornate-card:hover .svc-photo-box img,
+.approach-card:hover .approach-hero img,
+.video-card:hover .video-thumb img,
+.video-card:hover > img,
+.product-card:hover img,
+.pooja-card:hover img,
+.detail-image:hover img,
+.event-card:hover img,
+.mantra-card:hover img,
+.about-goddess:hover img,
+.collage img:hover,
+.principle:hover img,
+.about-principle-card:hover .about-principle-card__img img,
+.about-commit:hover .about-commit__media img,
+.gal-photo-frame:hover img,
+.ev-card:hover .ev-card__media img,
+.m-card:hover .m-card__media img,
+.m-about-card:hover .m-about-card__media img,
+.cer-hero__media:hover img,
+.cer-group:hover .cer-group__media img,
+.cer-special:hover .cer-special__media img,
+.kumbha-hero__media:hover img,
+.kumbha-type-card:hover .kumbha-type-card__media img,
+.kumbha-prana:hover .kumbha-prana__media img,
+.kumbha-step:hover .kumbha-step__media img,
+.commit:hover img,
+.ceremony-hero-grid:hover img,
+.ceremony-block:hover img,
+.kumbha-intro:hover img,
+.type-card:hover img,
+.prana:hover img,
+.process-grid figure:hover img,
+.loc-card:hover img {
+  transform: scale(1) !important;
+}
+
+/* Keep gentle thumbnail brightness lift on video hover */
+.video-card:hover .video-thumb img {
+  opacity: 0.92;
+}
+.video-card:hover .play span {
+  background: rgba(155, 14, 7, 0.85);
+  border-color: #fbc158;
+  transform: scale(1.12);
+}
+.play span {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease;
+}
+
+/* =========================================================
+   3. CARD LIFT, SHADOW & ICON MICRO-INTERACTIONS
+   ========================================================= */
+.svc-ornate-card,
+.approach-card,
+.trust-card,
+.video-card,
+.review-card,
+.product-card,
+.pooja-card,
+.event-card,
+.mantra-card,
+.loc-card,
+.type-card,
+.kumbha-type-card,
+.kumbha-step,
+.principle,
+.about-principle-card,
+.gal-photo-frame,
+.gal-video-card,
+.ev-card,
+.m-card,
+.m-about-card,
+.contact-arch,
+.chip,
+.process-grid figure,
+.ww-pill,
+.icon-bubble {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
+}
+
+.svc-ornate-card:hover,
+.approach-card:hover,
+.trust-card:hover,
+.video-card:hover,
+.review-card:hover,
+.product-card:hover,
+.pooja-card:hover,
+.event-card:hover,
+.mantra-card:hover,
+.loc-card:hover,
+.type-card:hover,
+.kumbha-type-card:hover,
+.kumbha-step:hover,
+.principle:hover,
+.about-principle-card:hover,
+.gal-photo-frame:hover,
+.gal-video-card:hover,
+.ev-card:hover,
+.m-card:hover,
+.contact-arch:hover,
+.chip:hover,
+.process-grid figure:hover {
+  transform: translateY(-6px);
+}
+
+.approach-card:hover,
+.video-card:hover,
+.review-card:hover,
+.product-card:hover,
+.pooja-card:hover,
+.event-card:hover,
+.mantra-card:hover,
+.loc-card:hover,
+.type-card:hover,
+.kumbha-type-card:hover,
+.kumbha-step:hover,
+.chip:hover {
+  box-shadow: 0 18px 36px rgba(107, 9, 5, 0.13);
+}
+
+.trust-card:hover {
+  box-shadow: 0 10px 0 #f0c86c, 0 20px 34px rgba(155, 14, 7, 0.22);
+}
+
+.ww-pill:hover {
+  transform: translateY(-2px);
+  border-color: #c99a45;
+  box-shadow: 0 6px 14px rgba(59, 37, 32, 0.08);
+}
+
+/* Circular badges smoothly scale on card hover */
+.svc-badge-circle,
+.approach-icon,
+.trust-icon,
+.stats-icon,
+.contact-arch__icon,
+.dot-icon,
+.benefit i,
+.step-num {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.svc-ornate-card:hover .svc-badge-circle,
+.approach-card:hover .approach-icon,
+.stat-col:hover .stats-icon,
+.icon-stat:hover .icon-bubble,
+.contact-arch:hover .contact-arch__icon,
+.kumbha-step:hover .kumbha-step__num,
+.benefit:hover i {
+  transform: scale(1.1);
+}
+
+.trust-card:hover .trust-icon {
+  transform: translateX(-50%) scale(1.12);
+}
+
+/* Principle label smooth rise on hover */
+.principle span {
+  transition: padding-bottom 0.3s ease, background 0.3s ease;
+}
+.principle:hover span {
+  padding-bottom: 18px;
+}
+
+/* =========================================================
+   4. BUTTONS, SHINE SWEEP, NAV & FOOTER
+   ========================================================= */
+.btn,
+.svc-ornate-cta,
+.traditions-cta {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease,
+              filter 0.25s ease,
+              background 0.25s ease !important;
+}
+
+.btn::after,
+.svc-ornate-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn:hover::after,
+.svc-ornate-cta:hover::after {
+  animation: btnShine 0.72s ease;
+}
+
+.btn:hover,
+.svc-ornate-cta:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active,
+.svc-ornate-cta:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Arrow glide inside CTA buttons */
+.btn span[aria-hidden="true"],
+.svc-ornate-cta span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn:hover span[aria-hidden="true"],
+.svc-ornate-cta:hover span[aria-hidden="true"] {
+  transform: translateX(4px);
+}
+
+/* Header nav & cart hover polish */
+header nav a {
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+header nav a:hover {
+  transform: translateY(-1px);
+}
+header a[href*="cart"]:hover svg {
+  animation: cartWiggle 0.55s ease;
+}
+
+/* Footer link nudge & social bounce */
+.site-footer ul a {
+  display: inline-block;
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+.site-footer ul a:hover {
+  transform: translateX(4px);
+}
+.socials a:hover {
+  transform: translateY(-3px) scale(1.08);
+}
+
+/* Mantra language tab smooth reveal */
+.mantra-text.is-on {
+  animation: mantraTabFade 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Split CTA banners gentle sheen */
+.worldwide-banner,
+.help-band,
+.split-wrap {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+.worldwide-banner:hover,
+.help-band:hover {
+  box-shadow: 0 20px 44px rgba(107, 9, 5, 0.2);
+}
+
+/* =========================================================
+   5. SCROLL REVEAL (Activated only when JS adds .anim-enabled)
+   ========================================================= */
+.anim-enabled [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.anim-enabled [data-reveal="fade-left"] {
+  transform: translateX(-34px);
+}
+.anim-enabled [data-reveal="fade-right"] {
+  transform: translateX(34px);
+}
+.anim-enabled [data-reveal="zoom-in"] {
+  transform: scale(0.94);
+}
+
+.anim-enabled [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Prevent hover lift from fighting reveal delay once revealed */
+.anim-enabled [data-reveal].is-revealed:hover {
+  transition-delay: 0ms !important;
+  transition-duration: 0.35s !important;
+}
+/* Ensure resetting off-screen is clean & instant */
+.anim-enabled [data-reveal]:not(.is-revealed) {
+  transition-delay: 0ms;
+  transition-duration: 0.25s;
+}
+
+/* Keep sticky header clean when animations apply */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .anim-enabled [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .traditions-photo-wrap img,
+  .svc-photo-box img,
+  .approach-hero img,
+  .video-thumb img,
+  .video-card > img,
+  .product-card img,
+  .pooja-card img,
+  .detail-image img,
+  .event-card img,
+  .mantra-card img,
+  .about-goddess img,
+  .collage img,
+  .principle img,
+  .commit img,
+  .ceremony-hero-grid img,
+  .ceremony-block img,
+  .kumbha-intro img,
+  .type-card img,
+  .prana img,
+  .process-grid figure img,
+  .loc-card img {
+    transform: none !important;
+  }
+}

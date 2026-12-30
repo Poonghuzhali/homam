@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+{% load static cms %}
+{% block title %}Kumbhabhishekam | Homam &amp; Pooja{% endblock %}
+{% block content %}
+{% page_section "introduction" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="introduction" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="kumbha-hero">
+  <div class="kumbha-container kumbha-hero__grid">
+    <div class="kumbha-hero__copy">
+      <h1>
+        {% if site.kumbha_title == "Kumbhabhishekam Services by Shastrigal" %}
+          Kumbhabhishekam<br>Services by Shastrigal
+        {% else %}
+          {{ site.kumbha_title|default:"Kumbhabhishekam Services by Shastrigal" }}
+        {% endif %}
+      </h1>
+      <div class="kumbha-hero__text">
+        {{ site.kumbha_intro|linebreaks }}
+      </div>
+      <a class="btn btn-maroon kumbha-hero__cta" href="#kumbha-enquiry">Enquire Now <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="kumbha-hero__media">
+      <img src="{% cms_img site 'kumbha_hero' 'images/kumbha-hero.jpg' %}" alt="{{ site.kumbha_title }}">
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% page_section "types" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="types" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="kumbha-types">
+  <div class="kumbha-container">
+    <div class="kumbha-heading-wrap">
+      <h2 class="kumbha-heading">
+        <span class="kumbha-lotus" aria-hidden="true">
+          <svg viewBox="0 0 28 24" width="22" height="19" fill="#E2B14F">
+            <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+            <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+            <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+          </svg>
+        </span>
+        <span>{{ site.kumbha_types_title|default:"Types of Kumbhabhishekam" }}</span>
+      </h2>
+      <p class="kumbha-sub">{{ site.kumbha_types_intro }}</p>
+    </div>
+
+    <div class="kumbha-type-grid">
+      {% for t in types %}
+      <article class="kumbha-type-card">
+        {% if t.image %}
+        <div class="kumbha-type-card__media">
+          <img src="{{ t.image.url }}" alt="{{ t.title }}">
+        </div>
+        {% endif %}
+        <div class="kumbha-type-card__body">
+          <h3>{{ forloop.counter }}. {{ t.title }}</h3>
+          <p>{{ t.description }}</p>
+          <a href="#kumbha-enquiry" class="kumbha-type-card__link" data-kumbha-select="{{ t.title }}">More Info <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% page_section "prana" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="prana" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="kumbha-prana-wrap">
+  <div class="kumbha-container">
+    <div class="kumbha-prana">
+      <div class="kumbha-prana__media">
+        <img src="{% cms_img site 'prana_image' 'images/prana.jpg' %}" alt="{{ site.prana_title }}">
+      </div>
+      <div class="kumbha-prana__copy">
+        <h2>
+          <span class="kumbha-lotus" aria-hidden="true">
+            <svg viewBox="0 0 28 24" width="22" height="19" fill="#E2B14F">
+              <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+              <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+              <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+            </svg>
+          </span>
+          <span>{{ site.prana_title|default:"Prana Pradishtai by Shastrigal" }}</span>
+        </h2>
+        <div class="kumbha-prana__text">
+          {{ site.prana_text|linebreaks }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% page_section "process" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="process" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="kumbha-process">
+  <div class="kumbha-container">
+    <div class="kumbha-heading-wrap">
+      <h2 class="kumbha-heading">
+        <span class="kumbha-lotus" aria-hidden="true">
+          <svg viewBox="0 0 28 24" width="22" height="19" fill="#E2B14F">
+            <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+            <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+            <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+          </svg>
+        </span>
+        <span>{{ site.kumbha_process_title|default:"Basic Process of Kumbhabhishekam" }}</span>
+      </h2>
+      <p class="kumbha-sub">Kumbhabhishekam is a sacred Temple Consecration Ceremony performed to energize and restore the spiritual power of a temple and its deity. The ritual follows traditional Agama and Vedic procedures and is conducted by experienced priests.</p>
+    </div>
+
+    <div class="kumbha-process-grid">
+      {% for step in steps %}
+      <figure class="kumbha-step">
+        <span class="kumbha-step__num">{{ forloop.counter }}</span>
+        {% if step.image %}
+        <div class="kumbha-step__media">
+          <img src="{{ step.image.url }}" alt="{{ step.title }}">
+        </div>
+        {% endif %}
+        <figcaption>{{ step.title }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% page_section "enquiry_form" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="enquiry_form" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="kumbha-enquiry-wrap" id="kumbha-enquiry">
+  <div class="kumbha-container">
+    <div class="kumbha-enquiry">
+      <div class="kumbha-enquiry__aside">
+        <span class="kumbha-enquiry__lotus" aria-hidden="true">
+          <svg viewBox="0 0 28 24" width="24" height="21" fill="#F2B84B">
+            <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+            <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+            <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+          </svg>
+        </span>
+        <h2>
+          {% if site.kumbha_form_title == "Planning a Kumbhabhishekam Ceremony?" %}
+            Planning a<br>Kumbhabhishekam Ceremony?
+          {% else %}
+            {{ site.kumbha_form_title|default:"Planning a Kumbhabhishekam Ceremony?" }}
+          {% endif %}
+        </h2>
+        <p>{{ site.kumbha_form_text|default:"Connect with Shastrigal to discuss your temple consecration requirements and ceremony arrangements." }}</p>
+      </div>
+
+      <div class="kumbha-enquiry__panel">
+        <form method="post" class="kumbha-form-grid" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="kumbha-form__alert">{{ form.non_field_errors.0 }}</div>
+          {% endif %}
+
+          <div class="kumbha-field">
+            <span class="kumbha-field__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            </span>
+            {{ form.name }}
+            {% if form.name.errors %}<span class="kumbha-field__err">{{ form.name.errors.0 }}</span>{% endif %}
+          </div>
+
+          <div class="kumbha-field">
+            <span class="kumbha-field__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            {{ form.phone }}
+            {% if form.phone.errors %}<span class="kumbha-field__err">{{ form.phone.errors.0 }}</span>{% endif %}
+          </div>
+
+          <div class="kumbha-field">
+            <span class="kumbha-field__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
+            {{ form.email }}
+            {% if form.email.errors %}<span class="kumbha-field__err">{{ form.email.errors.0 }}</span>{% endif %}
+          </div>
+
+          <div class="kumbha-field">
+            <span class="kumbha-field__icon" aria-hidden="true">
+              <svg viewBox="0 0 28 24" width="16" height="14" fill="currentColor"><path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/><path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/><path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/></svg>
+            </span>
+            <input type="text" name="pooja_name" id="{{ form.pooja_name.id_for_label }}" class="contact-field__input" placeholder="Kumbhabhishekam" value="{{ form.pooja_name.value|default:'Kumbhabhishekam' }}">
+            {% if form.pooja_name.errors %}<span class="kumbha-field__err">{{ form.pooja_name.errors.0 }}</span>{% endif %}
+          </div>
+
+          <div class="kumbha-field">
+            <span class="kumbha-field__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </span>
+            {{ form.preferred_date }}
+            {% if form.preferred_date.errors %}<span class="kumbha-field__err">{{ form.preferred_date.errors.0 }}</span>{% endif %}
+          </div>
+
+          <div class="kumbha-field kumbha-field--textarea">
+            <span class="kumbha-field__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <textarea name="message" id="{{ form.message.id_for_label }}" class="contact-field__input contact-field__textarea" placeholder="Message" rows="3">{{ form.message.value|default:'' }}</textarea>
+            {% if form.message.errors %}<span class="kumbha-field__err">{{ form.message.errors.0 }}</span>{% endif %}
+          </div>
+
+          <div class="kumbha-form-actions">
+            <button class="btn btn-maroon kumbha-submit" type="submit">Submit Enquiry <span aria-hidden="true">&rarr;</span></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

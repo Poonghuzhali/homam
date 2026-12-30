@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% load static cms %}
+{% block title %}Ceremonies | Homam &amp; Pooja{% endblock %}
+{% block content %}
+{% page_section "introduction" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="introduction" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="cer-hero">
+  <div class="cer-container cer-hero__grid">
+    <div class="cer-hero__copy">
+      <div class="cer-lotus-divider" aria-hidden="true">
+        <span class="cer-lotus-rule"></span>
+        <svg viewBox="0 0 28 24" width="18" height="16" fill="#E2B14F">
+          <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+          <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+          <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+        </svg>
+        <span class="cer-lotus-rule"></span>
+      </div>
+      <h1>{{ site.ceremonies_title|default:"Ceremonies" }}</h1>
+      <p>{{ site.ceremonies_intro }}</p>
+      <p>With the convenience of <a href="{% url 'content:online_pooja' %}" class="cer-inline-link">Pooja service Online</a>, devotees can now easily book rituals and ceremonies from anywhere. Our trusted <a href="{% url 'content:online_pooja' %}" class="cer-inline-link">Online Pooja services</a> make it simple to arrange sacred rituals with experienced priests while ensuring every ceremony follows authentic Vedic traditions.</p>
+      <p>From birth rituals to marriage ceremonies and spiritual rites, we offer complete support for all auspicious and important occasions, ensuring each ritual is conducted properly and meaningfully.</p>
+      <a class="btn btn-maroon cer-hero__cta" href="{% url 'content:contact' %}">Book a Ceremony <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="cer-hero__media">
+      <img src="{% cms_img site 'ceremonies_hero' 'images/ceremony-hero.jpg' %}" alt="{{ site.ceremonies_title }}">
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<div class="cer-groups-wrap">
+  {% for group in groups %}
+  {% page_section "ceremony_groups" as section_state %}{% if section_state.is_visible %}
+  <section data-page-section="ceremony_groups" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="cer-group {% if group.image_position == 'right' %}cer-group--right{% endif %}">
+    <div class="cer-container cer-group__grid">
+      <div class="cer-group__media">
+        {% if group.image %}<img src="{{ group.image.url }}" alt="{{ group.title }}">{% endif %}
+      </div>
+
+      <div class="cer-group__body">
+        <h2>
+          <span class="cer-heading-lotus" aria-hidden="true">
+            <svg viewBox="0 0 28 24" width="20" height="17" fill="#E2B14F">
+              <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+              <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+              <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+            </svg>
+          </span>
+          <span>{{ group.title }}</span>
+        </h2>
+        <p class="cer-group__desc">{{ group.description }}</p>
+
+        {% if 'Ancestral' in group.title or 'Spiritual' in group.title %}
+        <ul class="cer-bullet-list">
+          {% for item in group.items.all %}
+          <li>
+            <span class="cer-bullet-lotus" aria-hidden="true">
+              <svg viewBox="0 0 28 24" width="16" height="14" fill="#960e07">
+                <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+                <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+                <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+              </svg>
+            </span>
+            <span>{{ item.title }}{% if item.subtitle %} ({{ item.subtitle }}){% endif %}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <div class="cer-chip-grid">
+          {% for item in group.items.all %}
+          <div class="cer-chip">
+            <span class="cer-chip__icon" aria-hidden="true">
+              {% if 'Birth' in group.title %}
+                {% if forloop.counter == 1 %}{% site_icon "user" %}
+                {% elif forloop.counter == 2 %}{% site_icon "star" %}
+                {% elif forloop.counter == 3 %}{% site_icon "gift" %}
+                {% else %}{% site_icon "vedic" %}{% endif %}
+              {% elif 'Marriage' in group.title %}
+                {% if forloop.counter == 1 %}{% site_icon "users" %}
+                {% elif forloop.counter == 2 %}{% site_icon "temple" %}
+                {% elif forloop.counter == 3 %}{% site_icon "prayer" %}
+                {% else %}{% site_icon "gift" %}{% endif %}
+              {% else %}
+                {% if forloop.counter == 1 %}{% site_icon "pin" %}
+                {% elif forloop.counter == 2 %}{% site_icon "temple" %}
+                {% elif forloop.counter == 3 %}{% site_icon "shop" %}
+                {% else %}{% site_icon "star" %}{% endif %}
+              {% endif %}
+            </span>
+            <div class="cer-chip__text">
+              <strong>{{ item.title }}</strong>{% if item.subtitle %} <span>({{ item.subtitle }})</span>{% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+  {% endfor %}
+</div>
+
+{% page_section "special_occasion" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="special_occasion" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="cer-special-wrap">
+  <div class="cer-container">
+    <div class="cer-special">
+      <div class="cer-special__media">
+        <img src="{% cms_img site 'special_occasion_image' 'images/mantra-varahi.jpg' %}" alt="{{ site.special_occasion_title }}">
+      </div>
+      <div class="cer-special__copy">
+        <h2>{{ site.special_occasion_title|default:"Special Occasion Ceremonies" }}</h2>
+        <p>{{ site.special_occasion_text|default:"Celebrate festivals and special days with traditional rituals performed by experienced shastrigals. Our Online Pooja services make it convenient to participate in these auspicious ceremonies from anywhere." }}</p>
+      </div>
+      <div class="cer-special__tiles">
+        <div class="cer-special__tile">
+          <svg viewBox="0 0 28 24" width="22" height="19" fill="currentColor" aria-hidden="true"><path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/><path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/><path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/></svg>
+          <span>Navaratri<br>Pooja</span>
+        </div>
+        <div class="cer-special__tile">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5v13c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2v-13c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5v13"/></svg>
+          <span>Satyanarayan<br>Pooja</span>
+        </div>
+        <div class="cer-special__tile">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M10.5 3l1.6 4.9L17 9.5l-4.9 1.6-1.6 4.9-1.6-4.9L4 9.5l4.9-1.6L10.5 3zm7 11l.9 2.6L21 17.5l-2.6.9-.9 2.6-.9-2.6L14 17.5l2.6-.9.9-2.6z"/></svg>
+          <span>Ekadasi, Pradosham &amp; Amavasya rituals</span>
+        </div>
+        <div class="cer-special__tile">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M11 2h2v2h1v2h1.5v2.5H17v2h1.5V21H14v-4.5a2 2 0 0 0-4 0V21H5.5V10.5H7v-2h1.5V6H10V4h1V2zm-2 9.5v2h1.5v-2H9zm4.5 0v2H15v-2h-1.5z"/></svg>
+          <span>Festival-specific homams and poojas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

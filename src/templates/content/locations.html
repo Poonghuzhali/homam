@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static cms %}
+{% block title %}Locations | Homam &amp; Pooja{% endblock %}
+{% block content %}
+{% page_section "banner" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="banner" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="page-hero" style="background-image:url('{% cms_img site 'banner_locations' 'images/hero-services.jpg' %}')">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="{% url 'content:home' %}">Home</a> › Locations</div>
+    <h1>{{ site.locations_page_title }}</h1>
+    <p>Visit our Chennai centre or book online Homam and Pooja from anywhere in the world.</p>
+  </div>
+</section>
+{% endif %}
+{% page_section "locations" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="locations" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="container loc-grid">
+  {% for loc in locations %}
+  <article class="loc-card">
+    {% if loc.image %}<img src="{{ loc.image.url }}" alt="{{ loc.name }}">{% endif %}
+    <div>
+      <h3>{{ loc.name }}</h3>
+      <p>{{ loc.address }}</p>
+      <p style="color:var(--maroon);margin-top:8px;">{{ loc.city }}, {{ loc.state }}</p>
+      {% if loc.phone %}<p>{{ loc.phone }}</p>{% endif %}
+    </div>
+  </article>
+  {% empty %}
+  <article class="loc-card">
+    <img src="{% static 'images/service-kumbha.jpg' %}" alt="Chennai">
+    <div>
+      <h3>Homam &amp; Pooja Services</h3>
+      <p>Shivalaya No 82 A Dhenupuri Housing Colony, Anjaneyar Kovil Street, Madambakkam, Chennai 600126</p>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% page_section "map" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="map" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="map-block">
+  <div>
+    <h2 style="color:var(--maroon);font-size:32px;">{{ site.locations_find_title }}</h2>
+    <p style="margin:10px 0 16px;">{{ site.address }}</p>
+    <a class="btn btn-gold" href="{% url 'content:contact' %}">Contact This Centre →</a>
+  </div>
+  <iframe src="{{ site.map_embed_url }}" title="Location map" loading="lazy"></iframe>
+</section>
+{% endif %}
+{% endblock %}

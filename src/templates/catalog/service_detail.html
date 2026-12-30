@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static cms %}
+{% block title %}{{ service.name }} | Homam &amp; Pooja{% endblock %}
+{% block content %}
+{% page_section "detail" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="detail" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="detail">
+  <div class="container detail-grid">
+    <div class="detail-image"><img src="{{ service.image.url }}" alt="{{ service.name }}"></div>
+    <div>
+      <h1>{{ service.name }}</h1>
+      {% if service.sku %}<div class="meta-line">SKU: {{ service.sku }}</div>{% endif %}
+      <div class="meta-line">Category:
+        {% for cat in service.categories.all %}
+          <a href="{% url 'catalog:services' %}?category={{ cat.slug }}">{{ cat.name }}</a>{% if not forloop.last %}, {% endif %}
+        {% empty %}Homam
+        {% endfor %}
+      </div>
+      <hr class="gold-hr">
+      <span class="price">{{ service.price_display }}</span>
+      <form method="post" action="{% url 'bookings:add_to_cart' service.slug %}">
+        {% csrf_token %}
+        <div class="field">
+          <label>Number Of Pandits</label>
+          <select name="pandit_option" id="panditSelect">
+            <option value="">Select Option</option>
+            {% for opt in service.pandit_options.all %}
+            <option value="{{ opt.id }}" data-price="{{ opt.price }}">{{ opt.label }} — ₹{{ opt.price }}</option>
+            {% empty %}
+            <option value="" data-price="{{ service.price_min }}">1 Pandit — ₹{{ service.price_min }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="total-row">Total: <span class="total-box" id="totalBox">—</span></div>
+        <button class="btn btn-gold btn-lg" type="submit" name="book_now" value="1">Book Now →</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% page_section "benefits" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="benefits" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="detail-lower">
+  <div class="container lower-grid">
+    <article class="info-card">
+      <div class="ribbon">About This Homam</div>
+      {% if service.description %}
+        {% for para in service.description.splitlines %}
+          {% if para %}<p>{{ para }}</p>{% endif %}
+        {% endfor %}
+      {% else %}
+      <p>{{ service.short_description }}</p>
+      {% endif %}
+    </article>
+    <article class="benefits-card">
+      <div class="ribbon">Key Benefits</div>
+      <div class="benefits">
+        {% for b in service.benefits.all %}
+        <div class="benefit"><i>✦</i>{{ b.title }}</div>
+        {% empty %}
+        <div class="benefit"><i>✦</i>Remove Obstacles</div>
+        <div class="benefit"><i>✦</i>Bring Harmony</div>
+        <div class="benefit"><i>✦</i>Attract Prosperity</div>
+        <div class="benefit"><i>✦</i>Divine Protection</div>
+        <div class="benefit"><i>✦</i>Enhance Well-being</div>
+        {% endfor %}
+      </div>
+    </article>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+{% block extra_js %}
+<script>
+  const select = document.getElementById("panditSelect");
+  const box = document.getElementById("totalBox");
+  if (select) {
+    select.addEventListener("change", () => {
+      const opt = select.options[select.selectedIndex];
+      const price = opt && opt.dataset.price;
+      box.textContent = price ? "₹" + Number(price).toLocaleString("en-IN") : "—";
+    });
+  }
+</script>
+{% endblock %}

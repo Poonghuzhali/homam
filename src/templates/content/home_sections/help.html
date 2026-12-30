@@ -1,0 +1,17 @@
+{% load static cms humanize %}
+<section data-theme="{{ block.theme }}" data-spacing="{{ block.spacing }}" class="help-band-wrap">
+  <div class="container">
+    <div class="help-band" style="background-image:url('{% cms_img site 'help_image' 'images/help-band.jpg' %}')">
+      <div class="inner">
+        <div class="help-ornament" aria-hidden="true">
+          <span class="orn-line"></span>
+          <span class="orn-icon">&#10022;</span>
+          <span class="orn-line"></span>
+        </div>
+        <h2>{{ site.help_title }}</h2>
+        <p>{{ site.help_text }}</p>
+        <a class="btn btn-gold" href="{% url 'content:contact' %}">{{ site.help_button }} <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+.field-image_preview img,
+.form-row .field-image .file-upload img,
+.form-row .field-logo img,
+.form-row .field-image img,
+.form-row img[src*="/media/"] {
+  display: block;
+  max-height: 180px;
+  max-width: 320px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 6px 0 10px;
+  border: 1px solid #c99a45;
+  box-shadow: 0 4px 14px rgba(59, 37, 32, 0.12);
+}
+
+.homam-cms-guide {
+  background: #fff8ea;
+  border: 1px solid #d4c4a0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 4px;
+  line-height: 1.55;
+}
+
+.homam-cms-guide ul {
+  margin: 8px 0 0;
+  padding-left: 1.2rem;
+}
+
+.homam-cms-guide a {
+  font-weight: 600;
+}

@@ -1,0 +1,25 @@
+{% load static cms humanize %}
+<section data-theme="{{ block.theme }}" data-spacing="{{ block.spacing }}" class="hero" data-hero>
+  {% for slide in slides %}
+  <article class="hero-slide {% if slide.overlay_style == 'maroon' %}maroon-panel{% endif %} {% if forloop.first %}is-active{% endif %}" style="background-image:url('{% if slide.image %}{{ slide.image.url }}{% endif %}')">
+    <div class="hero-copy">
+      {% if slide.mantra %}<div class="hero-mantra">{{ slide.mantra }}</div>{% endif %}
+      <h1>{{ slide.title }}</h1>
+      <p>{{ slide.subtitle }}</p>
+      <a class="btn btn-gold" href="{{ slide.button_link }}">{{ slide.button_text }} <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </article>
+  {% empty %}
+  <article class="hero-slide is-active" style="background-image:url('{% static 'images/hero-ganesha.png' %}')">
+    <div class="hero-copy">
+      <div class="hero-mantra">|| Om Sri Ganeshaya Namaha ||</div>
+      <h1>Sri Lakshmi Ganapathi Homam</h1>
+      <p>Invoke the blessings of Lord Ganesha for removal of obstacles and success.</p>
+      <a class="btn btn-gold" href="{% url 'catalog:services' %}">Book Homam <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </article>
+  {% endfor %}
+  <button class="hero-arrow prev" type="button" data-hero-prev aria-label="Previous slide">&lsaquo;</button>
+  <button class="hero-arrow next" type="button" data-hero-next aria-label="Next slide">&rsaquo;</button>
+  <div class="hero-dots" data-hero-dots></div>
+</section>

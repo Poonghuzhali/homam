@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static cms %}
+{% block title %}Gallery | Homam &amp; Pooja{% endblock %}
+{% block content %}
+{% page_section "banner" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="banner" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="gal-hero">
+  <div class="gal-hero__copy">
+    <span class="gal-hero__pill">VISUAL JOURNEY</span>
+    <h1>Sacred Moments,<br>Beautiful Memories</h1>
+    <div class="gal-om-divider" aria-hidden="true">
+      <span class="gal-om-rule"></span>
+      <span class="gal-om-symbol">ॐ</span>
+      <span class="gal-om-rule"></span>
+    </div>
+    <p>{{ site.gallery_page_intro|default:"A visual collection of our Homam, Pooja and Vedic traditions." }}</p>
+  </div>
+</section>
+{% endif %}
+
+{% page_section "photos" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="photos" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="gal-section">
+  <div class="gal-container">
+    <h2 class="gal-section-heading">
+      <span class="gal-heading-rule" aria-hidden="true"></span>
+      <span>{{ site.gallery_photos_title|default:"Captured Moments" }}</span>
+      <span class="gal-heading-rule" aria-hidden="true"></span>
+    </h2>
+    <div class="gal-om-divider center" aria-hidden="true">
+      <span class="gal-om-rule"></span>
+      <span class="gal-om-symbol">ॐ</span>
+      <span class="gal-om-rule"></span>
+    </div>
+
+    <div class="gal-collage">
+      <div class="gal-stack">
+        <div class="gal-photo-frame">
+          <img src="{% if images.4 %}{{ images.4.image.url }}{% else %}{% static 'images/gallery-main.jpg' %}{% endif %}" alt="{{ images.4.title|default:'Sacred Homam' }}">
+        </div>
+        <div class="gal-photo-frame">
+          <img src="{% if images.0 %}{{ images.0.image.url }}{% else %}{% static 'images/gallery-main.jpg' %}{% endif %}" alt="{{ images.0.title|default:'Sacred Homam' }}">
+        </div>
+      </div>
+      <div class="gal-photo-frame gal-photo-main">
+        <img src="{% if images.1 %}{{ images.1.image.url }}{% else %}{% static 'images/gallery-main.jpg' %}{% endif %}" alt="{{ images.1.title|default:'Main ceremony' }}">
+      </div>
+      <div class="gal-stack">
+        <div class="gal-photo-frame">
+          <img src="{% if images.2 %}{{ images.2.image.url }}{% else %}{% static 'images/gallery-main.jpg' %}{% endif %}" alt="{{ images.2.title|default:'Deity shrine' }}">
+        </div>
+        <div class="gal-photo-frame">
+          <img src="{% if images.3 %}{{ images.3.image.url }}{% else %}{% static 'images/gallery-main.jpg' %}{% endif %}" alt="{{ images.3.title|default:'Sacred ritual' }}">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% page_section "videos" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="videos" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="gal-videos-section">
+  <div class="gal-container">
+    <h2 class="gal-section-heading">
+      <span class="gal-heading-rule" aria-hidden="true"></span>
+      <span>{{ site.gallery_videos_title|default:"Behind the Sacred Moments" }}</span>
+      <span class="gal-heading-rule" aria-hidden="true"></span>
+    </h2>
+    <div class="gal-om-divider center" aria-hidden="true">
+      <span class="gal-om-rule"></span>
+      <span class="gal-om-symbol">ॐ</span>
+      <span class="gal-om-rule"></span>
+    </div>
+
+    <div class="gal-video-grid">
+      {% for video in videos|slice:":2" %}
+      <article class="gal-video-card">
+        <span class="gal-video-badge">{{ video.title }}</span>
+        <button class="gal-video-play" type="button" aria-label="Play {{ video.title }}">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        </button>
+        <div class="gal-video-bar" aria-hidden="true">
+          <div class="gal-video-bar-left">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a3.5 3.5 0 0 0-2-3.2v6.4c1.2-.6 2-1.8 2-3.2z"/></svg>
+            <span>0:00 / {{ video.duration }}</span>
+          </div>
+          <div class="gal-video-bar-right">
+            <span class="gal-cc">CC</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="gal-assist">
+  <img class="gal-assist__gopuram left" src="{% cms_img site 'gopuram_image' 'images/gopuram.png' %}" alt="">
+  <img class="gal-assist__gopuram right" src="{% cms_img site 'gopuram_image' 'images/gopuram.png' %}" alt="">
+  <div class="gal-assist__inner">
+    <h2>Explore the Divine Journey with Shastrigal</h2>
+    <a class="btn gal-assist__btn" href="{% url 'catalog:services' %}">Explore Our Services <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+{% endblock %}

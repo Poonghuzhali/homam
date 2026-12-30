@@ -1,0 +1,23 @@
+{% load static cms humanize %}
+<section data-theme="{{ block.theme }}" data-spacing="{{ block.spacing }}" class="worldwide">
+  <div class="container">
+    <div class="worldwide-banner" style="background-image:url('{% cms_img site 'worldwide_image' 'images/worldwide.png' %}')">
+      <div class="worldwide-copy">
+        <div class="ww-top-ornament" aria-hidden="true">
+          <span class="orn-line"></span>
+          <span class="orn-icon">&#10022;</span>
+          <span class="orn-line"></span>
+        </div>
+        <h2>{% split_heading site.worldwide_title %}</h2>
+        <div class="ww-divider" aria-hidden="true"></div>
+        <p>{{ site.worldwide_text }}</p>
+        <div class="ww-pills">
+          <span class="ww-pill">{% site_icon 'globe' 'globe' %} {{ site.worldwide_pill_one }}</span>
+          <span class="ww-pill">{% site_icon 'leaf' 'leaf' %} {{ site.worldwide_pill_two }}</span>
+          <span class="ww-pill">{% site_icon 'shield' 'shield' %} {{ site.worldwide_pill_three }}</span>
+        </div>
+        <a class="btn btn-maroon" href="{% url 'content:online_pooja' %}">Explore Online Pooja <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>

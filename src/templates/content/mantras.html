@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load static cms %}
+{% block title %}Divine Mantras | Homam &amp; Pooja{% endblock %}
+{% block content %}
+{% page_section "banner" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="banner" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="mantras-hero" style="background-image:url('{% static 'images/hero-mantras-exact.png' %}')">
+  <div class="mantras-hero__inner">
+    <h1>{{ site.mantras_page_title|default:"Divine Mantras" }}</h1>
+    <div class="mantras-hero__om-row" aria-hidden="true">
+      <span class="mantras-hero__line"></span>
+      <span class="mantras-hero__om">ॐ</span>
+      <span class="mantras-hero__line"></span>
+    </div>
+    <p>{{ site.mantras_page_intro|default:"Explore sacred mantras dedicated to powerful deities and embrace the wisdom of devotional chanting." }}</p>
+  </div>
+</section>
+{% endif %}
+
+{% page_section "mantras" as section_state %}{% if section_state.is_visible %}
+<section data-page-section="mantras" data-order="{{ section_state.order }}" data-theme="{{ section_state.theme }}" data-spacing="{{ section_state.spacing }}" class="mantras-list-section">
+  <div class="mantras-container">
+    <div class="m-grid">
+      {% for mantra in mantras %}
+      <article class="m-card">
+        <div class="m-card__media">
+          <img src="{{ mantra.image.url }}" alt="{{ mantra.name }}">
+        </div>
+        <div class="m-card__ribbon-wrap">
+          <div class="m-card__ribbon">
+            <span class="m-ribbon-ear left" aria-hidden="true"></span>
+            <span class="m-ribbon-text">{{ mantra.name }}</span>
+            <span class="m-ribbon-ear right" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="m-card__body">
+          <p>{{ mantra.short_description }}</p>
+          <div class="m-card__om-row" aria-hidden="true">
+            <span class="m-card__rule"></span>
+            <span class="m-card__om">ॐ</span>
+            <span class="m-card__rule"></span>
+          </div>
+          <a class="m-card__cta" href="{{ mantra.get_absolute_url }}">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+              <circle cx="12" cy="12" r="2.6"/>
+            </svg>
+            <span>View Details</span>
+            <span aria-hidden="true">&rsaquo;</span>
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="mantras-assist">
+  <img class="mantras-assist__gopuram left" src="{% cms_img site 'gopuram_image' 'images/gopuram.png' %}" alt="">
+  <img class="mantras-assist__gopuram right" src="{% cms_img site 'gopuram_image' 'images/gopuram.png' %}" alt="">
+  <div class="mantras-assist__inner">
+    <h2>{{ site.assistance_title|default:"Need Assistance?" }}</h2>
+    <p>{{ site.assistance_text|default:"Our team is here to help you with any service-related queries." }}</p>
+    <a class="btn mantras-assist__btn" href="{% url 'content:contact' %}">{{ site.assistance_button|default:"Contact Us" }} <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+{% endblock %}

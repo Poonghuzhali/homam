@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Payment Successful | Homam &amp; Pooja{% endblock %}
+{% block content %}
+<section class="success-page">
+  <div class="success-card">
+    <div class="check-circle">✓</div>
+    <h1>{{ site.success_title }}</h1>
+    <p>Your booking has been confirmed successfully.</p>
+    <div class="success-rows">
+      <div><span>📅 Booking ID</span><span>:</span><b>{{ order.booking_id }}</b></div>
+      <div><span>📅 Payment Date</span><span>:</span><b>{{ order.created_at|date:"d M Y, h:i A" }}</b></div>
+      <div><span>💳 Payment Method</span><span>:</span><b>{{ order.payment_method }}</b></div>
+      {% if order.razorpay_payment_id %}<div><span>🔗 Razorpay ID</span><span>:</span><b>{{ order.razorpay_payment_id }}</b></div>{% endif %}
+      <div><span>✓ Payment Status</span><span>:</span><span class="paid">Paid</span></div>
+      <hr class="gold-hr">
+      <div><span>🛕 Booked Service</span><span>:</span><b>{{ order.items.first.name }}</b></div>
+      <div><span>₹ Total Amount Paid</span><span>:</span><b style="color:var(--maroon);font-size:22px;">₹{{ order.total|floatformat:0 }}</b></div>
+    </div>
+    <a class="btn btn-outline" href="{% url 'content:home' %}">⌂ Back to Home</a>
+  </div>
+</section>
+{% endblock %}
