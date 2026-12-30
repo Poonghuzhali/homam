@@ -1,15 +1,11 @@
 import logging
 
 from django.conf import settings
-from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 
+from config.mailer import email_ready, send_site_email
+
 logger = logging.getLogger(__name__)
-
-
-def _smtp_ready():
-    return bool(settings.EMAIL_HOST_USER and settings.EMAIL_HOST_PASSWORD
-                and settings.EMAIL_BACKEND == "django.core.mail.backends.smtp.EmailBackend")
 
 
 def _booking_recipients():
@@ -31,8 +27,8 @@ def _order_item_lines(order):
 
 def send_new_booking_notification(order) -> bool:
     """Email admin when a customer completes checkout."""
-    if not _smtp_ready():
-        logger.warning("Booking email skipped: EMAIL_HOST_USER is not set.")
+    if not email_ready():
+        logger.warning("Booking email skipped: no email provider configured.")
         return False
     recipients = _booking_recipients()
     if not recipients:
@@ -54,21 +50,15 @@ def send_new_booking_notification(order) -> bool:
         f"Placed at: {order.created_at:%d %b %Y, %I:%M %p %Z}\n"
     )
 
-    message = EmailMultiAlternatives(
+    html_body = render_to_string("emails/message.html", {"title": "New booking", "body": body})
+    return send_site_email(
         subject=f"New booking {order.booking_id} — {order.full_name}",
         body=body,
-        from_email=settings.DEFAULT_FROM_EMAIL,
+        html_body=html_body,
         to=recipients,
         reply_to=[order.email] if order.email else [],
+        from_email=settings.DEFAULT_FROM_EMAIL,
     )
-    message.attach_alternative(render_to_string("emails/message.html", {"title": "New booking", "body": body}), "text/html")
-
-    try:
-        message.send(fail_silently=False)
-        return True
-    except Exception:
-        logger.exception("Failed to send booking notification for %s", order.booking_id)
-        return False
 
 
 def send_booking_confirmation_to_customer(order) -> bool:
@@ -77,8 +67,8 @@ def send_booking_confirmation_to_customer(order) -> bool:
     if not customer_email:
         logger.warning("Customer confirmation skipped: no email on order %s", order.booking_id)
         return False
-    if not _smtp_ready():
-        logger.warning("Customer confirmation skipped: EMAIL_HOST_USER is not set.")
+    if not email_ready():
+        logger.warning("Customer confirmation skipped: no email provider configured.")
         return False
 
     support = _booking_recipients()
@@ -108,25 +98,15 @@ def send_booking_confirmation_to_customer(order) -> bool:
         f"Homam & Pooja Service\n"
     )
 
-    message = EmailMultiAlternatives(
+    html_body = render_to_string("emails/message.html", {"title": "Booking confirmed", "body": body})
+    return send_site_email(
         subject=f"Booking confirmed — {order.booking_id}",
         body=body,
-        from_email=settings.DEFAULT_FROM_EMAIL,
+        html_body=html_body,
         to=[customer_email],
         reply_to=reply_to,
+        from_email=settings.DEFAULT_FROM_EMAIL,
     )
-    message.attach_alternative(render_to_string("emails/message.html", {"title": "Booking confirmed", "body": body}), "text/html")
-
-    try:
-        message.send(fail_silently=False)
-        return True
-    except Exception:
-        logger.exception(
-            "Failed to send customer confirmation for %s to %s",
-            order.booking_id,
-            customer_email,
-        )
-        return False
 
 
 def send_booking_emails(order):

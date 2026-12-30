@@ -1,15 +1,11 @@
 import logging
 
 from django.conf import settings
-from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 
+from config.mailer import email_ready, send_site_email
+
 logger = logging.getLogger(__name__)
-
-
-def _smtp_ready():
-    return bool(settings.EMAIL_HOST_USER and settings.EMAIL_HOST_PASSWORD
-                and settings.EMAIL_BACKEND == "django.core.mail.backends.smtp.EmailBackend")
 
 
 def _notify_recipients():
@@ -21,8 +17,8 @@ def _notify_recipients():
 
 def send_new_inquiry_notification(inquiry) -> bool:
     """Email admin when a contact / consultation / kumbha form is submitted."""
-    if not _smtp_ready():
-        logger.warning("Inquiry email skipped: EMAIL_HOST_USER is not set.")
+    if not email_ready():
+        logger.warning("Inquiry email skipped: no email provider configured.")
         return False
     recipients = _notify_recipients()
     if not recipients:
@@ -44,23 +40,19 @@ def send_new_inquiry_notification(inquiry) -> bool:
     customer_email = (inquiry.email or "").strip()
     reply_to = [customer_email] if customer_email else []
     safe_name = (inquiry.name or "Customer").replace('"', "").replace("<", "").replace(">", "").strip()
-    from_header = f"{safe_name} via Homam & Pooja <{settings.EMAIL_HOST_USER}>"
+    sender_label = f"{safe_name} via Homam & Pooja"
+    sender_addr = settings.EMAIL_HOST_USER or (recipients[0] if recipients else "")
+    html_body = render_to_string("emails/message.html", {"title": "New enquiry", "body": body})
 
-    message = EmailMultiAlternatives(
+    return send_site_email(
         subject=f"{kind_label} enquiry — {inquiry.name} ({customer_email or 'no email'})",
         body=body,
-        from_email=from_header,
+        html_body=html_body,
         to=recipients,
         reply_to=reply_to,
+        from_email=f"{sender_label} <{sender_addr}>",
+        sender_name=sender_label,
     )
-    message.attach_alternative(render_to_string("emails/message.html", {"title": "New enquiry", "body": body}), "text/html")
-
-    try:
-        message.send(fail_silently=False)
-        return True
-    except Exception:
-        logger.exception("Failed to send inquiry notification for %s (%s)", inquiry.pk, inquiry.kind)
-        return False
 
 
 def send_inquiry_confirmation_to_customer(inquiry) -> bool:
@@ -68,7 +60,7 @@ def send_inquiry_confirmation_to_customer(inquiry) -> bool:
     customer_email = (inquiry.email or "").strip()
     if not customer_email:
         return False
-    if not _smtp_ready():
+    if not email_ready():
         return False
 
     kind_label = inquiry.get_kind_display()
@@ -88,21 +80,15 @@ def send_inquiry_confirmation_to_customer(inquiry) -> bool:
         f"Homam & Pooja Service\n"
     )
 
-    message = EmailMultiAlternatives(
-        subject=f"We received your enquiry — Homam & Pooja Service",
+    html_body = render_to_string("emails/message.html", {"title": "Enquiry received", "body": body})
+    return send_site_email(
+        subject="We received your enquiry — Homam & Pooja Service",
         body=body,
-        from_email=settings.DEFAULT_FROM_EMAIL,
+        html_body=html_body,
         to=[customer_email],
         reply_to=reply_to,
+        from_email=settings.DEFAULT_FROM_EMAIL,
     )
-    message.attach_alternative(render_to_string("emails/message.html", {"title": "Enquiry received", "body": body}), "text/html")
-
-    try:
-        message.send(fail_silently=False)
-        return True
-    except Exception:
-        logger.exception("Failed to send inquiry confirmation to %s", customer_email)
-        return False
 
 
 def send_inquiry_emails(inquiry):

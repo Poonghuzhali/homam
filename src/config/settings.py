@@ -160,6 +160,7 @@ RAZORPAY_KEY_SECRET = os.getenv("RAZORPAY_KEY_SECRET", "")
 
 _EMAIL_USER = os.getenv("EMAIL_HOST_USER", "").strip()
 _EMAIL_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "").replace(" ", "")
+BREVO_API_KEY = os.getenv("BREVO_API_KEY", "").strip()
 
 if _EMAIL_USER and _EMAIL_PASSWORD:
     EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.smtp.EmailBackend")
