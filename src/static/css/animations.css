@@ -329,7 +329,7 @@ header.is-scrolled {
 }
 
 .trust-card:hover {
-  box-shadow: 0 10px 0 #f0c86c, 0 20px 34px rgba(155, 14, 7, 0.22);
+  filter: drop-shadow(0 10px 14px rgba(230, 178, 72, 0.36)) drop-shadow(0 16px 26px rgba(130, 14, 7, 0.22));
 }
 
 .ww-pill:hover {

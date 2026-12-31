@@ -5,8 +5,24 @@
       <div class="split-left">
         <img class="diya" src="{% cms_img site 'journey_diya' 'images/diya.png' %}" alt="">
         <div class="copy">
-          <div class="split-eyebrow split-eyebrow-light"><span class="orn-icon">&#10022;</span> Start Your Journey</div>
-          <h2>{{ site.journey_title }}</h2>
+          <div class="split-eyebrow split-eyebrow-light">
+            <span class="orn-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 24" width="16" height="14" fill="#F2BE5A">
+                <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+                <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+                <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+              </svg>
+            </span>
+            <span>Sacred Rituals &bull; Clear Pricing</span>
+          </div>
+          <h2 class="journey-heading">
+            {% if site.journey_title == 'Begin Your Homam Journey' %}
+              <span class="journey-title-top">Begin Your</span>
+              <span class="journey-title-accent">Homam Journey</span>
+            {% else %}
+              {{ site.journey_title }}
+            {% endif %}
+          </h2>
           <p>{{ site.journey_text }}</p>
           <div class="price-chip">{{ site.journey_price_label }} <b>{{ site.journey_price }}</b></div>
           <a class="btn btn-gold" href="{% url 'catalog:services' %}">{{ site.journey_button }} <span aria-hidden="true">&rarr;</span></a>
@@ -14,16 +30,31 @@
       </div>
       <div class="split-right" style="background-image:url('{% cms_img site 'vedas_image' 'images/vedas.png' %}')">
         <div class="split-right-copy">
-          <div class="split-eyebrow split-eyebrow-dark"><span class="orn-icon">&#10022;</span> Rooted In Vedic Wisdom</div>
+          <div class="split-eyebrow split-eyebrow-dark">
+            <span class="orn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="#E6AF48">
+                <path d="M3 5.2C6 4.2 9 4.5 11.2 6.2V19.6C9 18 6 17.7 3 18.7V5.2zm18 0C18 4.2 15 4.5 12.8 6.2V19.6c2.2-1.6 5.2-1.9 8.2-.9V5.2z"/>
+              </svg>
+            </span>
+            <span>Rooted In Vedic Wisdom</span>
+          </div>
           <h2>{{ site.preserve_title }}</h2>
           <div class="split-right-divider" aria-hidden="true">
             <span class="orn-line"></span>
-            <span class="orn-icon">&#10022;</span>
+            <span class="orn-icon">
+              <svg viewBox="0 0 28 24" width="18" height="15" fill="#9B0E07">
+                <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+                <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+                <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+              </svg>
+            </span>
             <span class="orn-line"></span>
           </div>
           <p>{{ site.preserve_text }}</p>
         </div>
       </div>
+      <div class="split-inner-frame" aria-hidden="true"></div>
+      <div class="split-seam-chevron" aria-hidden="true"></div>
     </div>
   </div>
 </section>

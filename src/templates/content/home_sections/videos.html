@@ -1,7 +1,18 @@
 {% load static cms humanize %}
 <section data-theme="{{ block.theme }}" data-spacing="{{ block.spacing }}" class="videos">
   <div class="container">
-    <h2 class="section-title">{{ site.videos_title }}</h2>
+    <h2 class="section-title videos-title">{{ site.videos_title }}</h2>
+    <div class="videos-section-divider" aria-hidden="true">
+      <span class="orn-line"></span>
+      <span class="orn-icon">
+        <svg viewBox="0 0 28 24" width="18" height="15" fill="#9B0E07">
+          <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+          <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+          <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+        </svg>
+      </span>
+      <span class="orn-line"></span>
+    </div>
     <p class="section-sub">{{ site.videos_subtitle }}</p>
     <div class="video-grid">
       {% for video in videos %}
@@ -15,16 +26,22 @@
           </div>
         </div>
         <div class="video-meta">
-          <div class="video-title">{{ video.title }} &middot; {{ video.duration }}</div>
+          <div class="video-title">{{ video.title }}</div>
           <div class="video-divider" aria-hidden="true">
             <span class="orn-line"></span>
-            <span class="orn-icon">&#10022;</span>
+            <span class="orn-icon">
+              <svg viewBox="0 0 28 24" width="16" height="13" fill="#8C6A22">
+                <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
+                <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
+                <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
+              </svg>
+            </span>
             <span class="orn-line"></span>
           </div>
         </div>
       </article>
       {% endfor %}
     </div>
-    <div class="videos-cta"><a class="btn btn-gold" href="{% if site.youtube and site.youtube != '#' %}{{ site.youtube }}{% else %}{% url 'content:gallery' %}{% endif %}">{{ site.videos_button }} <span aria-hidden="true">&rarr;</span></a></div>
+    <div class="videos-cta"><a class="btn btn-gold" href="{% if site.youtube and site.youtube != '#' %}{{ site.youtube }}{% else %}{% url 'content:gallery' %}{% endif %}">{{ site.videos_button|default:"Watch More on YouTube" }} <span aria-hidden="true">&rarr;</span></a></div>
   </div>
 </section>

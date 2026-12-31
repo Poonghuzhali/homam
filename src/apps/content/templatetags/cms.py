@@ -67,8 +67,9 @@ _ICON_ALIASES = {
     "temple": "temple",
     "parihara": "parihara",
     "prayer": "prayer",
-    "lotus": "prayer",
-    "heart": "prayer",
+    "lotus": "lotus",
+    "heart_hand": "heart_hand",
+    "heart-hand": "heart_hand",
     "kalash": "kalash",
     "book": "book",
     "diya": "diya",
@@ -160,6 +161,15 @@ def contact_hero_heading(title):
         lead = conditional_escape(title.replace(phrase, "").strip())
         return mark_safe(f'{lead} <span class="phrase-maroon">{conditional_escape(phrase)}</span>')
     return mark_safe(conditional_escape(title))
+
+
+@register.simple_tag
+def hero_title_html(title, overlay_style=""):
+    text = (title or "").strip()
+    if overlay_style == "maroon" and text.endswith(" Homam"):
+        lead = text[: -len(" Homam")].strip()
+        return mark_safe(f"{conditional_escape(lead)}<br>Homam")
+    return mark_safe(conditional_escape(text))
 
 
 @register.simple_tag

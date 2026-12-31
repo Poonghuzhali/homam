@@ -189,7 +189,7 @@ class Command(BaseCommand):
                 "title": "Chandi Homam",
                 "subtitle": "A powerful Vedic fire ritual dedicated to Goddess Durga, invoking divine protection and removing obstacles, negative energies and evil influences.",
                 "button_text": "Book Homam",
-                "overlay": "dark",
+                "overlay": "maroon",
                 "image": find_asset("hero chandi") or find_asset("chandi homam"),
             },
         ]
@@ -470,16 +470,16 @@ class Command(BaseCommand):
             card.save()
 
         TrustPoint.objects.all().delete()
-        for i, (title, desc) in enumerate(
+        for i, (title, desc, icon) in enumerate(
             [
-                ("Experienced Vedic Priests", "Shastrigals trained in traditional Pathashalas perform every ritual."),
-                ("Live Video Sankalpam", "Join from anywhere with instant confirmation and live participation."),
-                ("Transparent Pricing", "Clear packages starting from ₹11,000 with no hidden charges."),
-                ("Prasadam Tracking", "Blessed offerings packed and delivered to your home."),
+                ("Authentic Vedic Traditions", "Every ritual is performed following Vedic practices.", "lotus"),
+                ("Experienced Priests", "Sacred ceremonies by knowledgeable priests.", "user"),
+                ("Worldwide Online Access", "Connect from any country.", "globe"),
+                ("Dedicated Service", "Personal attention always.", "heart_hand"),
             ],
             start=1,
         ):
-            TrustPoint.objects.create(title=title, description=desc, order=i)
+            TrustPoint.objects.create(title=title, description=desc, icon=icon, order=i)
 
         Testimonial.objects.all().delete()
         reviews = [

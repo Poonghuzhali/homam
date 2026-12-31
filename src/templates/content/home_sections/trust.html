@@ -1,13 +1,16 @@
 {% load static cms humanize %}
 <section data-theme="{{ block.theme }}" data-spacing="{{ block.spacing }}" class="trust">
   <div class="container">
-    <div class="trust-eyebrow">Why Choose Us</div>
+    <div class="trust-eyebrow-row">
+      <div class="trust-eyebrow">The Difference</div>
+      <span class="trust-eyebrow-line" aria-hidden="true"></span>
+    </div>
     <h2 class="section-title trust-title">{{ site.trust_title }}</h2>
     <p class="section-sub">{{ site.trust_subtitle }}</p>
     <div class="gold-ornament-divider" aria-hidden="true">
       <span class="orn-line"></span>
       <span class="orn-icon">
-        <svg viewBox="0 0 28 24" width="18" height="15" fill="#C99A45">
+        <svg viewBox="0 0 28 24" width="20" height="17" fill="#9E762A">
           <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
           <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
           <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
@@ -18,22 +21,21 @@
     <div class="trust-grid">
       {% for point in trust_points %}
       <article class="trust-card">
+        <svg class="trust-card-plaque" viewBox="0 0 300 172" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M15,2 L285,2 Q285,15 298,15 L298,157 Q285,157 285,170 L15,170 Q15,157 2,157 L2,15 Q15,15 15,2 Z" fill="#9B0E07" stroke="#EAB851" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        </svg>
         <div class="trust-icon" aria-hidden="true">
           {% site_icon point.icon solid=True %}
         </div>
-        <h4>{{ point.title }}</h4>
-        <div class="trust-card-divider" aria-hidden="true">
-          <span class="orn-line"></span>
-          <span class="orn-icon">
-        <svg viewBox="0 0 28 24" width="18" height="15" fill="#C99A45">
-          <path d="M14 2c-2 2.5-2.8 5.6-2.1 8.5.7 1.1 1.4 2 2.1 2.7.7-.7 1.4-1.6 2.1-2.7.7-2.9-.1-6-2.1-8.5z"/>
-          <path d="M11.6 16.5C8 14.9 4.7 11.6 3.3 7.6c3.9.3 7.2 2.3 9.2 5.7.6 1 .9 2 1.1 3-.7.2-1.3.2-2 .2z"/>
-          <path d="M16.4 16.5c3.6-1.6 6.9-4.9 8.3-8.9-3.9.3-7.2 2.3-9.2 5.7-.6 1-.9 2-1.1 3 .7.2 1.3.2 2 .2z"/>
-        </svg>
-      </span>
-          <span class="orn-line"></span>
+        <div class="trust-card-body">
+          <h4>{{ point.title }}</h4>
+          <div class="trust-card-divider" aria-hidden="true">
+            <span class="orn-line"></span>
+            <span class="trust-diamond"></span>
+            <span class="orn-line"></span>
+          </div>
+          <p>{{ point.description }}</p>
         </div>
-        <p>{{ point.description }}</p>
       </article>
       {% endfor %}
     </div>
